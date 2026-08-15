@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Form Recorder & Replayer",
+  "version": "0.1.0",
+  "description": "Record interactions with a web form, save them as JSON, and replay them verbatim or with different data.",
+
+  "permissions": ["storage", "tabs", "scripting", "downloads"],
+  "host_permissions": ["<all_urls>"],
+
+  "background": {
+    "service_worker": "background/service_worker.js"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Form Recorder & Replayer"
+  },
+
+  "commands": {
+    "replay-active": {
+      "suggested_key": { "default": "Ctrl+Shift+Y", "mac": "Command+Shift+Y" },
+      "description": "Replay the selected recording on this tab (press again to abort)"
+    },
+    "toggle-recording": {
+      "suggested_key": { "default": "Ctrl+Shift+U", "mac": "Command+Shift+U" },
+      "description": "Start or stop recording on this tab"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "lib/schema.js",
+        "content/selector.js",
+        "content/recorder.js",
+        "content/player.js",
+        "content/bridge.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

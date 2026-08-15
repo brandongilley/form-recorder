@@ -1,0 +1,4 @@
+node_modules/
+
+# Submissions are test output from the local server, regenerated on every run.
+webapp/submissions/*.json

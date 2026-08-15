@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">Form Recorder</div>
+  <div class="status" id="status">…</div>
+</header>
+
+<section class="block">
+  <div class="btnrow">
+    <button id="btnRecord" class="rec">● Record</button>
+    <button id="btnAppend" class="rec" disabled title="Keep the loaded recording and add new steps to the end">＋ Append</button>
+    <button id="btnStop" class="stop" disabled>■ Stop</button>
+  </div>
+  <div class="meta" id="pageMeta"></div>
+</section>
+
+<section class="block">
+  <div class="rowhead">
+    <span>Recordings</span>
+    <span class="count" id="libCount">0 saved</span>
+  </div>
+
+  <select id="libPicker" class="picker">
+    <option value="">— no recording selected —</option>
+  </select>
+
+  <div class="saverow">
+    <input type="text" id="saveName" placeholder="Name this recording" autocomplete="off">
+    <button id="btnSaveNamed" disabled>Save</button>
+  </div>
+  <div class="meta" id="saveMeta">Saving under an existing name replaces it.</div>
+
+  <div class="btnrow">
+    <button id="btnDelete" disabled>Delete</button>
+    <button id="btnSave" disabled>Export JSON</button>
+    <button id="btnLoad">Import JSON</button>
+    <button id="btnClear" disabled>Clear</button>
+  </div>
+  <input type="file" id="fileRecording" accept=".json,application/json" hidden>
+</section>
+
+<section class="block">
+  <div class="rowhead">
+    <span id="recName">No recording</span>
+    <span class="count" id="stepCount">0 steps</span>
+  </div>
+  <ol class="steps" id="stepList"></ol>
+</section>
+
+<section class="block" id="datesBlock" hidden>
+  <div class="rowhead">
+    <span>Dates</span>
+    <span class="count" id="dateCount"></span>
+  </div>
+  <div class="meta">Ticked dates are recomputed at replay time, keeping their offset from today.
+    A date recorded as today is ticked automatically.</div>
+  <ul class="dates" id="dateList"></ul>
+</section>
+
+<section class="block">
+  <div class="rowhead"><span>Data file</span><span class="count" id="dataCount">none</span></div>
+  <div class="meta" id="dataMeta">Replay uses the recorded values unless a data file overrides them by field key.</div>
+  <div class="btnrow">
+    <button id="btnLoadData">Load data</button>
+    <button id="btnClearData" disabled>Clear</button>
+    <button id="btnKeys" disabled>Show keys</button>
+  </div>
+  <input type="file" id="fileData" accept=".json,application/json" hidden>
+  <pre class="keys" id="keyList" hidden></pre>
+</section>
+
+<section class="block">
+  <div class="rowhead"><span>Replay</span></div>
+
+  <label class="opt"><input type="checkbox" id="optHighlight" checked> Highlight each element</label>
+  <label class="opt"><input type="checkbox" id="optKeystrokes"> Type character by character</label>
+  <label class="opt"><input type="checkbox" id="optDynamicDates" checked> Recompute dynamic dates</label>
+  <label class="opt"><input type="checkbox" id="optAppendAfter"> Start appending when replay finishes</label>
+
+  <label class="slider">
+    Pacing: <output id="speedOut">as fast as possible</output>
+    <input type="range" id="optSpeed" min="0" max="100" step="10" value="0">
+  </label>
+
+  <div class="btnrow">
+    <button id="btnReplay" class="go" disabled>Replay</button>
+    <button id="btnReplayData" disabled>With data</button>
+    <button id="btnBatch" disabled>Batch all rows</button>
+    <button id="btnAbort" disabled>Abort</button>
+  </div>
+
+  <div class="progress" id="progress" hidden>
+    <div class="bar"><div class="fill" id="progressFill"></div></div>
+    <div class="meta" id="progressText"></div>
+  </div>
+
+  <div class="result" id="result" hidden></div>
+</section>
+
+<section class="block hotkeys">
+  <div class="rowhead"><span>Shortcuts</span></div>
+  <div class="hk"><kbd id="hkReplay">Ctrl+Shift+Y</kbd> <span id="hkReplayMode">replay (verbatim)</span></div>
+  <div class="hk"><kbd id="hkRecord">Ctrl+Shift+U</kbd> <span>start / stop recording</span></div>
+  <div class="meta">The badge flashes ✓ or ✗ when a shortcut-run replay finishes.
+    <a href="#" id="lnkShortcuts">Change these</a>.</div>
+</section>
+
+<footer>
+  <button id="btnPing" class="tiny">Check page connection</button>
+  <span class="meta" id="pingOut"></span>
+</footer>
+
+<script src="../lib/schema.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

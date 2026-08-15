@@ -1,0 +1,2374 @@
+{
+  "version": 1,
+  "name": "onboarding full pass",
+  "recordedAt": "2026-08-15T17:21:42.892Z",
+  "startUrl": "http://localhost:5173/",
+  "steps": [
+    {
+      "id": "s1",
+      "type": "radio",
+      "fieldKey": "personal.title",
+      "value": "dr",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "[name=\"title\"][value=\"dr\"]",
+            "why": "name+value"
+          },
+          {
+            "kind": "label",
+            "text": "Dr",
+            "tag": "input",
+            "inputType": "radio",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-personal > fieldset > label:nth-of-type(4) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "radio",
+        "name": "title",
+        "label": "Dr",
+        "text": null,
+        "panel": "personal"
+      },
+      "tsOffsetMs": 1
+    },
+    {
+      "id": "s2",
+      "type": "fill",
+      "fieldKey": "personal.firstName",
+      "value": "Jane",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#firstName",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"firstName\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "First name",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-personal > div:nth-of-type(1) > div:nth-of-type(1) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "firstName",
+        "label": "First name",
+        "text": null,
+        "panel": "personal"
+      },
+      "tsOffsetMs": 33
+    },
+    {
+      "id": "s3",
+      "type": "fill",
+      "fieldKey": "personal.middleName",
+      "value": "Q",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#middleName",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"middleName\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Middle name",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-personal > div:nth-of-type(1) > div:nth-of-type(2) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "middleName",
+        "label": "Middle name",
+        "text": null,
+        "panel": "personal"
+      },
+      "tsOffsetMs": 49
+    },
+    {
+      "id": "s4",
+      "type": "fill",
+      "fieldKey": "personal.lastName",
+      "value": "Doe",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#lastName",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"lastName\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Last name",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-personal > div:nth-of-type(1) > div:nth-of-type(3) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "lastName",
+        "label": "Last name",
+        "text": null,
+        "panel": "personal"
+      },
+      "tsOffsetMs": 66
+    },
+    {
+      "id": "s5",
+      "type": "fill",
+      "fieldKey": "personal.dob",
+      "value": "1988-04-12",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#dob",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"dob\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Date of birth",
+            "tag": "input",
+            "inputType": "date",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-personal > div:nth-of-type(2) > div:nth-of-type(1) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "date",
+        "name": "dob",
+        "label": "Date of birth",
+        "text": null,
+        "panel": "personal"
+      },
+      "tsOffsetMs": 84
+    },
+    {
+      "id": "s6",
+      "type": "select",
+      "fieldKey": "personal.maritalStatus",
+      "value": "married",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#maritalStatus",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"maritalStatus\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Marital status",
+            "tag": "select",
+            "inputType": "select-one",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-personal > div:nth-of-type(2) > div:nth-of-type(2) > select",
+            "why": "structural path"
+          }
+        ],
+        "tag": "select",
+        "inputType": "select-one",
+        "name": "maritalStatus",
+        "label": "Marital status",
+        "text": "— select — Single Married Divorced Widowed",
+        "panel": "personal"
+      },
+      "tsOffsetMs": 101,
+      "optionText": "Married"
+    },
+    {
+      "id": "s7",
+      "type": "fill",
+      "fieldKey": "personal.dependents",
+      "value": "2",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#dependents",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"dependents\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Number of dependents",
+            "tag": "input",
+            "inputType": "number",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-personal > div:nth-of-type(2) > div:nth-of-type(3) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "number",
+        "name": "dependents",
+        "label": "Number of dependents",
+        "text": null,
+        "panel": "personal"
+      },
+      "tsOffsetMs": 118
+    },
+    {
+      "id": "s8",
+      "type": "click",
+      "fieldKey": "page.tab-contact",
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#tab-contact",
+            "why": "id"
+          },
+          {
+            "kind": "role",
+            "role": "tab",
+            "name": "2. Contact",
+            "tag": "button",
+            "why": "role+name"
+          },
+          {
+            "kind": "css",
+            "sel": "body > main > nav > button:nth-of-type(2)",
+            "why": "structural path"
+          }
+        ],
+        "tag": "button",
+        "inputType": "button",
+        "name": null,
+        "label": "2. Contact",
+        "text": "2. Contact",
+        "panel": "page"
+      },
+      "tsOffsetMs": 134
+    },
+    {
+      "id": "s9",
+      "type": "fill",
+      "fieldKey": "contact.email",
+      "value": "jane.doe@example.com",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#email",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"email\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Email address",
+            "tag": "input",
+            "inputType": "email",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-contact > div:nth-of-type(1) > div:nth-of-type(1) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "email",
+        "name": "email",
+        "label": "Email address",
+        "text": null,
+        "panel": "contact"
+      },
+      "tsOffsetMs": 196
+    },
+    {
+      "id": "s10",
+      "type": "fill",
+      "fieldKey": "contact.mobilePhone",
+      "value": "(555) 212-8899",
+      "target": {
+        "candidates": [
+          {
+            "kind": "label",
+            "text": "Mobile phone",
+            "tag": "input",
+            "inputType": "tel",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "input[placeholder=\"\\(555\\)\\ 000-0000\"]",
+            "why": "placeholder"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-contact > div:nth-of-type(1) > div:nth-of-type(2) > div > div > div > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "tel",
+        "name": null,
+        "label": "Mobile phone",
+        "text": null,
+        "panel": "contact"
+      },
+      "tsOffsetMs": 212
+    },
+    {
+      "id": "s11",
+      "type": "check",
+      "fieldKey": "contact.contactPref.email",
+      "value": true,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "[name=\"contactPref\"][value=\"email\"]",
+            "why": "name+value"
+          },
+          {
+            "kind": "label",
+            "text": "Email",
+            "tag": "input",
+            "inputType": "checkbox",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-contact > fieldset > label:nth-of-type(1) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "checkbox",
+        "name": "contactPref",
+        "label": "Email",
+        "text": null,
+        "panel": "contact"
+      },
+      "tsOffsetMs": 230,
+      "controlValue": "email"
+    },
+    {
+      "id": "s12",
+      "type": "check",
+      "fieldKey": "contact.contactPref.sms",
+      "value": true,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "[name=\"contactPref\"][value=\"sms\"]",
+            "why": "name+value"
+          },
+          {
+            "kind": "label",
+            "text": "Text message",
+            "tag": "input",
+            "inputType": "checkbox",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-contact > fieldset > label:nth-of-type(3) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "checkbox",
+        "name": "contactPref",
+        "label": "Text message",
+        "text": null,
+        "panel": "contact"
+      },
+      "tsOffsetMs": 262,
+      "controlValue": "sms"
+    },
+    {
+      "id": "s13",
+      "type": "fill",
+      "fieldKey": "contact.notes",
+      "value": "Prefer contact after 5pm.",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#notes",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"notes\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Notes for our team",
+            "tag": "textarea",
+            "inputType": "textarea",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-contact > div:nth-of-type(2) > textarea",
+            "why": "structural path"
+          }
+        ],
+        "tag": "textarea",
+        "inputType": "textarea",
+        "name": "notes",
+        "label": "Notes for our team",
+        "text": null,
+        "panel": "contact"
+      },
+      "tsOffsetMs": 292
+    },
+    {
+      "id": "s14",
+      "type": "click",
+      "fieldKey": "page.tab-employer",
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#tab-employer",
+            "why": "id"
+          },
+          {
+            "kind": "role",
+            "role": "tab",
+            "name": "3. Employer",
+            "tag": "button",
+            "why": "role+name"
+          },
+          {
+            "kind": "css",
+            "sel": "body > main > nav > button:nth-of-type(3)",
+            "why": "structural path"
+          }
+        ],
+        "tag": "button",
+        "inputType": "button",
+        "name": null,
+        "label": "3. Employer",
+        "text": "3. Employer",
+        "panel": "page"
+      },
+      "tsOffsetMs": 308
+    },
+    {
+      "id": "s15",
+      "type": "fill",
+      "fieldKey": "employer.employerSearch",
+      "value": "fabrikam",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#employerSearch",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"employerSearch\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Search employer directory",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-employer > div:nth-of-type(1) > div > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "employerSearch",
+        "label": "Search employer directory",
+        "text": null,
+        "panel": "employer"
+      },
+      "tsOffsetMs": 371
+    },
+    {
+      "id": "s16",
+      "type": "waitFor",
+      "fieldKey": null,
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "role",
+            "role": "option",
+            "name": "Fabrikam DigitalSoftware · Austin, TX · EIN 55-6677001",
+            "tag": "li",
+            "why": "role+name"
+          },
+          {
+            "kind": "index",
+            "container": "#employerResults",
+            "index": 1,
+            "tag": "li",
+            "why": "position in list"
+          },
+          {
+            "kind": "css",
+            "sel": "#employerResults > li:nth-of-type(2)",
+            "why": "structural path"
+          }
+        ],
+        "tag": "li",
+        "inputType": null,
+        "name": null,
+        "label": "Fabrikam DigitalSoftware · Austin, TX · EIN 55-6677001",
+        "text": "Fabrikam DigitalSoftware · Austin, TX · EIN 55-6677001",
+        "panel": "employer"
+      },
+      "tsOffsetMs": 1580,
+      "timeoutMs": 20000,
+      "reason": "appeared-dynamically"
+    },
+    {
+      "id": "s17",
+      "type": "click",
+      "fieldKey": null,
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "role",
+            "role": "option",
+            "name": "Fabrikam DigitalSoftware · Austin, TX · EIN 55-6677001",
+            "tag": "li",
+            "why": "role+name"
+          },
+          {
+            "kind": "index",
+            "container": "#employerResults",
+            "index": 1,
+            "tag": "li",
+            "why": "position in list"
+          },
+          {
+            "kind": "css",
+            "sel": "#employerResults > li:nth-of-type(2)",
+            "why": "structural path"
+          }
+        ],
+        "tag": "li",
+        "inputType": null,
+        "name": null,
+        "label": "Fabrikam DigitalSoftware · Austin, TX · EIN 55-6677001",
+        "text": "Fabrikam DigitalSoftware · Austin, TX · EIN 55-6677001",
+        "panel": "employer"
+      },
+      "tsOffsetMs": 1580
+    },
+    {
+      "id": "s18",
+      "type": "click",
+      "fieldKey": "page.tab-employment",
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#tab-employment",
+            "why": "id"
+          },
+          {
+            "kind": "role",
+            "role": "tab",
+            "name": "4. Employment",
+            "tag": "button",
+            "why": "role+name"
+          },
+          {
+            "kind": "css",
+            "sel": "body > main > nav > button:nth-of-type(4)",
+            "why": "structural path"
+          }
+        ],
+        "tag": "button",
+        "inputType": "button",
+        "name": null,
+        "label": "4. Employment",
+        "text": "4. Employment",
+        "panel": "page"
+      },
+      "tsOffsetMs": 1735
+    },
+    {
+      "id": "s19",
+      "type": "radio",
+      "fieldKey": "employment.status",
+      "value": "self-employed",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "[name=\"status\"][value=\"self-employed\"]",
+            "why": "name+value"
+          },
+          {
+            "kind": "label",
+            "text": "Self-employed",
+            "tag": "input",
+            "inputType": "radio",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-employment > fieldset:nth-of-type(1) > label:nth-of-type(2) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "radio",
+        "name": "status",
+        "label": "Self-employed",
+        "text": null,
+        "panel": "employment"
+      },
+      "tsOffsetMs": 1797
+    },
+    {
+      "id": "s20",
+      "type": "fill",
+      "fieldKey": "employment.yearsAtEmployer",
+      "value": "6",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#yearsAtEmployer",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"yearsAtEmployer\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Years in current role",
+            "tag": "input",
+            "inputType": "number",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-employment > div:nth-of-type(1) > div:nth-of-type(1) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "number",
+        "name": "yearsAtEmployer",
+        "label": "Years in current role",
+        "text": null,
+        "panel": "employment"
+      },
+      "tsOffsetMs": 1828
+    },
+    {
+      "id": "s21",
+      "type": "fill",
+      "fieldKey": "employment.jobTitle",
+      "value": "Principal Engineer",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#jobTitle",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"jobTitle\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Job title",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-employment > div:nth-of-type(1) > div:nth-of-type(2) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "jobTitle",
+        "label": "Job title",
+        "text": null,
+        "panel": "employment"
+      },
+      "tsOffsetMs": 1844
+    },
+    {
+      "id": "s22",
+      "type": "fill",
+      "fieldKey": "employment.businessName",
+      "value": "Doe Consulting LLC",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#businessName",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"businessName\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Business name",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#selfEmployedBlock > div > div:nth-of-type(1) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "businessName",
+        "label": "Business name",
+        "text": null,
+        "panel": "employment"
+      },
+      "tsOffsetMs": 1862
+    },
+    {
+      "id": "s23",
+      "type": "select",
+      "fieldKey": "employment.businessType",
+      "value": "llc",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#businessType",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"businessType\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Business structure",
+            "tag": "select",
+            "inputType": "select-one",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#selfEmployedBlock > div > div:nth-of-type(2) > select",
+            "why": "structural path"
+          }
+        ],
+        "tag": "select",
+        "inputType": "select-one",
+        "name": "businessType",
+        "label": "Business structure",
+        "text": "— select — Sole proprietorship LLC S-Corporation Partnership",
+        "panel": "employment"
+      },
+      "tsOffsetMs": 1880,
+      "optionText": "LLC"
+    },
+    {
+      "id": "s24",
+      "type": "fill",
+      "fieldKey": "employment.yearsTrading",
+      "value": "4",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#yearsTrading",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"yearsTrading\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Years trading",
+            "tag": "input",
+            "inputType": "number",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#selfEmployedBlock > div > div:nth-of-type(3) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "number",
+        "name": "yearsTrading",
+        "label": "Years trading",
+        "text": null,
+        "panel": "employment"
+      },
+      "tsOffsetMs": 1897
+    },
+    {
+      "id": "s25",
+      "type": "click",
+      "fieldKey": "page.tab-income",
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#tab-income",
+            "why": "id"
+          },
+          {
+            "kind": "role",
+            "role": "tab",
+            "name": "5. Income",
+            "tag": "button",
+            "why": "role+name"
+          },
+          {
+            "kind": "css",
+            "sel": "body > main > nav > button:nth-of-type(5)",
+            "why": "structural path"
+          }
+        ],
+        "tag": "button",
+        "inputType": "button",
+        "name": null,
+        "label": "5. Income",
+        "text": "5. Income",
+        "panel": "page"
+      },
+      "tsOffsetMs": 1913
+    },
+    {
+      "id": "s26",
+      "type": "fill",
+      "fieldKey": "income.annualSalary",
+      "value": "185000",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#annualSalary",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"annualSalary\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Annual base salary (USD)",
+            "tag": "input",
+            "inputType": "number",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-income > div:nth-of-type(1) > div:nth-of-type(1) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "number",
+        "name": "annualSalary",
+        "label": "Annual base salary (USD)",
+        "text": null,
+        "panel": "income"
+      },
+      "tsOffsetMs": 1976
+    },
+    {
+      "id": "s27",
+      "type": "fill",
+      "fieldKey": "income.annualBonus",
+      "value": "22000",
+      "target": {
+        "candidates": [
+          {
+            "kind": "label",
+            "text": "Annual bonus (USD)",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-income > div:nth-of-type(1) > div:nth-of-type(2) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": null,
+        "label": "Annual bonus (USD)",
+        "text": null,
+        "panel": "income"
+      },
+      "tsOffsetMs": 1993
+    },
+    {
+      "id": "s28",
+      "type": "select",
+      "fieldKey": "income.payFrequency",
+      "value": "biweekly",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#payFrequency",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"payFrequency\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Pay frequency",
+            "tag": "select",
+            "inputType": "select-one",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-income > div:nth-of-type(1) > div:nth-of-type(3) > select",
+            "why": "structural path"
+          }
+        ],
+        "tag": "select",
+        "inputType": "select-one",
+        "name": "payFrequency",
+        "label": "Pay frequency",
+        "text": "— select — Weekly Every two weeks Twice a month Monthly",
+        "panel": "income"
+      },
+      "tsOffsetMs": 2010,
+      "optionText": "Every two weeks"
+    },
+    {
+      "id": "s29",
+      "type": "fill",
+      "fieldKey": "income.riskTolerance",
+      "value": "75",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#riskTolerance",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"riskTolerance\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Investment risk tolerance: 75",
+            "tag": "input",
+            "inputType": "range",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-income > div:nth-of-type(2) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "range",
+        "name": "riskTolerance",
+        "label": "Investment risk tolerance: 75",
+        "text": null,
+        "panel": "income"
+      },
+      "tsOffsetMs": 2026
+    },
+    {
+      "id": "s30",
+      "type": "check",
+      "fieldKey": "income.otherIncome",
+      "value": true,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#otherIncome",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"otherIncome\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "I have other sources of income",
+            "tag": "input",
+            "inputType": "checkbox",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-income > div:nth-of-type(3) > label > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "checkbox",
+        "name": "otherIncome",
+        "label": "I have other sources of income",
+        "text": null,
+        "panel": "income"
+      },
+      "tsOffsetMs": 2047,
+      "controlValue": "on"
+    },
+    {
+      "id": "s31",
+      "type": "fill",
+      "fieldKey": "income.otherIncomeSource",
+      "value": "Rental property",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#otherIncomeSource",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"otherIncomeSource\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Describe your other income",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#otherIncomeBlock > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "otherIncomeSource",
+        "label": "Describe your other income",
+        "text": null,
+        "panel": "income"
+      },
+      "tsOffsetMs": 2078
+    },
+    {
+      "id": "s32",
+      "type": "click",
+      "fieldKey": "page.tab-address",
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#tab-address",
+            "why": "id"
+          },
+          {
+            "kind": "role",
+            "role": "tab",
+            "name": "6. Address",
+            "tag": "button",
+            "why": "role+name"
+          },
+          {
+            "kind": "css",
+            "sel": "body > main > nav > button:nth-of-type(6)",
+            "why": "structural path"
+          }
+        ],
+        "tag": "button",
+        "inputType": "button",
+        "name": null,
+        "label": "6. Address",
+        "text": "6. Address",
+        "panel": "page"
+      },
+      "tsOffsetMs": 2095
+    },
+    {
+      "id": "s33",
+      "type": "fill",
+      "fieldKey": "address.line1",
+      "value": "400 Cedar Street",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#line1",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"line1\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Address line 1",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-address > div:nth-of-type(1) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "line1",
+        "label": "Address line 1",
+        "text": null,
+        "panel": "address"
+      },
+      "tsOffsetMs": 2158
+    },
+    {
+      "id": "s34",
+      "type": "fill",
+      "fieldKey": "address.line2",
+      "value": "Unit 12",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#line2",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"line2\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Address line 2",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-address > div:nth-of-type(2) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "line2",
+        "label": "Address line 2",
+        "text": null,
+        "panel": "address"
+      },
+      "tsOffsetMs": 2173
+    },
+    {
+      "id": "s35",
+      "type": "select",
+      "fieldKey": "address.country",
+      "value": "US",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#country",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"country\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Country",
+            "tag": "select",
+            "inputType": "select-one",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-address > div:nth-of-type(3) > div:nth-of-type(1) > select",
+            "why": "structural path"
+          }
+        ],
+        "tag": "select",
+        "inputType": "select-one",
+        "name": "country",
+        "label": "Country",
+        "text": "— select — United States Canada United Kingdom Australia",
+        "panel": "address"
+      },
+      "tsOffsetMs": 2191,
+      "optionText": "United States"
+    },
+    {
+      "id": "s36",
+      "type": "select",
+      "fieldKey": "address.state",
+      "value": "WA",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#state",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"state\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "State / Province / Region",
+            "tag": "select",
+            "inputType": "select-one",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-address > div:nth-of-type(3) > div:nth-of-type(2) > select",
+            "why": "structural path"
+          }
+        ],
+        "tag": "select",
+        "inputType": "select-one",
+        "name": "state",
+        "label": "State / Province / Region",
+        "text": "— select —CaliforniaNew YorkTexasWashingtonIllinoisFlorida",
+        "panel": "address"
+      },
+      "tsOffsetMs": 2261,
+      "optionText": "Washington"
+    },
+    {
+      "id": "s37",
+      "type": "fill",
+      "fieldKey": "address.city",
+      "value": "Seattle",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#city",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"city\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "City",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-address > div:nth-of-type(3) > div:nth-of-type(3) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "city",
+        "label": "City",
+        "text": null,
+        "panel": "address"
+      },
+      "tsOffsetMs": 2277
+    },
+    {
+      "id": "s38",
+      "type": "fill",
+      "fieldKey": "address.postalCode",
+      "value": "98101",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#postalCode",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"postalCode\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Postal code",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-address > div:nth-of-type(3) > div:nth-of-type(4) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "postalCode",
+        "label": "Postal code",
+        "text": null,
+        "panel": "address"
+      },
+      "tsOffsetMs": 2293
+    },
+    {
+      "id": "s39",
+      "type": "check",
+      "fieldKey": "address.sameAsBilling",
+      "value": true,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#sameAsBilling",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"sameAsBilling\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Billing address is the same",
+            "tag": "input",
+            "inputType": "checkbox",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-address > div:nth-of-type(4) > label > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "checkbox",
+        "name": "sameAsBilling",
+        "label": "Billing address is the same",
+        "text": null,
+        "panel": "address"
+      },
+      "tsOffsetMs": 2311,
+      "controlValue": "on"
+    },
+    {
+      "id": "s40",
+      "type": "click",
+      "fieldKey": "page.tab-assets",
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#tab-assets",
+            "why": "id"
+          },
+          {
+            "kind": "role",
+            "role": "tab",
+            "name": "7. Assets",
+            "tag": "button",
+            "why": "role+name"
+          },
+          {
+            "kind": "css",
+            "sel": "body > main > nav > button:nth-of-type(7)",
+            "why": "structural path"
+          }
+        ],
+        "tag": "button",
+        "inputType": "button",
+        "name": null,
+        "label": "7. Assets",
+        "text": "7. Assets",
+        "panel": "page"
+      },
+      "tsOffsetMs": 2343
+    },
+    {
+      "id": "s41",
+      "type": "select",
+      "fieldKey": "assets.assetType0",
+      "value": "property",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "[name=\"assetType0\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Asset 1 type",
+            "tag": "select",
+            "inputType": "select-one",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "select[aria-label=\"Asset\\ 1\\ type\"]",
+            "why": "aria-label"
+          },
+          {
+            "kind": "css",
+            "sel": "#assetRows > tr > td:nth-of-type(1) > select",
+            "why": "structural path"
+          }
+        ],
+        "tag": "select",
+        "inputType": "select-one",
+        "name": "assetType0",
+        "label": "Asset 1 type",
+        "text": "— select —PropertyVehicleSavings accountInvestment accountOther",
+        "panel": "assets"
+      },
+      "tsOffsetMs": 2406,
+      "optionText": "Property"
+    },
+    {
+      "id": "s42",
+      "type": "fill",
+      "fieldKey": "assets.assetValue0",
+      "value": "650000",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "[name=\"assetValue0\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Asset 1 value",
+            "tag": "input",
+            "inputType": "number",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "input[aria-label=\"Asset\\ 1\\ value\"]",
+            "why": "aria-label"
+          },
+          {
+            "kind": "css",
+            "sel": "#assetRows > tr > td:nth-of-type(2) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "number",
+        "name": "assetValue0",
+        "label": "Asset 1 value",
+        "text": null,
+        "panel": "assets"
+      },
+      "tsOffsetMs": 2422
+    },
+    {
+      "id": "s43",
+      "type": "fill",
+      "fieldKey": "assets.assetDesc0",
+      "value": "Primary residence",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "[name=\"assetDesc0\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Asset 1 description",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "input[aria-label=\"Asset\\ 1\\ description\"]",
+            "why": "aria-label"
+          },
+          {
+            "kind": "css",
+            "sel": "#assetRows > tr > td:nth-of-type(3) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "assetDesc0",
+        "label": "Asset 1 description",
+        "text": null,
+        "panel": "assets"
+      },
+      "tsOffsetMs": 2438
+    },
+    {
+      "id": "s44",
+      "type": "click",
+      "fieldKey": null,
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "role",
+            "role": "button",
+            "name": "Add asset",
+            "tag": "button",
+            "why": "role+name"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-assets > button",
+            "why": "structural path"
+          }
+        ],
+        "tag": "button",
+        "inputType": "button",
+        "name": null,
+        "label": "Add asset",
+        "text": "Add asset",
+        "panel": "assets"
+      },
+      "tsOffsetMs": 2454
+    },
+    {
+      "id": "s45",
+      "type": "select",
+      "fieldKey": "assets.assetType1",
+      "value": "vehicle",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "[name=\"assetType1\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Asset 2 type",
+            "tag": "select",
+            "inputType": "select-one",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "select[aria-label=\"Asset\\ 2\\ type\"]",
+            "why": "aria-label"
+          },
+          {
+            "kind": "css",
+            "sel": "#assetRows > tr:nth-of-type(2) > td:nth-of-type(1) > select",
+            "why": "structural path"
+          }
+        ],
+        "tag": "select",
+        "inputType": "select-one",
+        "name": "assetType1",
+        "label": "Asset 2 type",
+        "text": "— select —PropertyVehicleSavings accountInvestment accountOther",
+        "panel": "assets"
+      },
+      "tsOffsetMs": 2556,
+      "optionText": "Vehicle"
+    },
+    {
+      "id": "s46",
+      "type": "fill",
+      "fieldKey": "assets.assetValue1",
+      "value": "31000",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "[name=\"assetValue1\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Asset 2 value",
+            "tag": "input",
+            "inputType": "number",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "input[aria-label=\"Asset\\ 2\\ value\"]",
+            "why": "aria-label"
+          },
+          {
+            "kind": "css",
+            "sel": "#assetRows > tr:nth-of-type(2) > td:nth-of-type(2) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "number",
+        "name": "assetValue1",
+        "label": "Asset 2 value",
+        "text": null,
+        "panel": "assets"
+      },
+      "tsOffsetMs": 2573
+    },
+    {
+      "id": "s47",
+      "type": "fill",
+      "fieldKey": "assets.assetDesc1",
+      "value": "2021 pickup",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "[name=\"assetDesc1\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Asset 2 description",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "input[aria-label=\"Asset\\ 2\\ description\"]",
+            "why": "aria-label"
+          },
+          {
+            "kind": "css",
+            "sel": "#assetRows > tr:nth-of-type(2) > td:nth-of-type(3) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "assetDesc1",
+        "label": "Asset 2 description",
+        "text": null,
+        "panel": "assets"
+      },
+      "tsOffsetMs": 2591
+    },
+    {
+      "id": "s48",
+      "type": "click",
+      "fieldKey": "page.tab-insurance",
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#tab-insurance",
+            "why": "id"
+          },
+          {
+            "kind": "role",
+            "role": "tab",
+            "name": "8. Insurance",
+            "tag": "button",
+            "why": "role+name"
+          },
+          {
+            "kind": "css",
+            "sel": "body > main > nav > button:nth-of-type(8)",
+            "why": "structural path"
+          }
+        ],
+        "tag": "button",
+        "inputType": "button",
+        "name": null,
+        "label": "8. Insurance",
+        "text": "8. Insurance",
+        "panel": "page"
+      },
+      "tsOffsetMs": 2607
+    },
+    {
+      "id": "s49",
+      "type": "check",
+      "fieldKey": "insurance.hasLife",
+      "value": true,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#hasLife",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"hasLife\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "I hold a life insurance policy",
+            "tag": "input",
+            "inputType": "checkbox",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-insurance > div:nth-of-type(1) > label > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "checkbox",
+        "name": "hasLife",
+        "label": "I hold a life insurance policy",
+        "text": null,
+        "panel": "insurance"
+      },
+      "tsOffsetMs": 2669,
+      "controlValue": "on"
+    },
+    {
+      "id": "s50",
+      "type": "fill",
+      "fieldKey": "insurance.lifeProvider",
+      "value": "Woodgrove Mutual",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#lifeProvider",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"lifeProvider\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Provider",
+            "tag": "input",
+            "inputType": "text",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#lifeBlock > div > div:nth-of-type(1) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "text",
+        "name": "lifeProvider",
+        "label": "Provider",
+        "text": null,
+        "panel": "insurance"
+      },
+      "tsOffsetMs": 2701
+    },
+    {
+      "id": "s51",
+      "type": "fill",
+      "fieldKey": "insurance.lifeCoverage",
+      "value": "500000",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#lifeCoverage",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"lifeCoverage\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Coverage amount (USD)",
+            "tag": "input",
+            "inputType": "number",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#lifeBlock > div > div:nth-of-type(2) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "number",
+        "name": "lifeCoverage",
+        "label": "Coverage amount (USD)",
+        "text": null,
+        "panel": "insurance"
+      },
+      "tsOffsetMs": 2717
+    },
+    {
+      "id": "s52",
+      "type": "check",
+      "fieldKey": "insurance.hasHealth",
+      "value": true,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#hasHealth",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"hasHealth\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "I hold a health insurance policy",
+            "tag": "input",
+            "inputType": "checkbox",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-insurance > div:nth-of-type(2) > label > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "checkbox",
+        "name": "hasHealth",
+        "label": "I hold a health insurance policy",
+        "text": null,
+        "panel": "insurance"
+      },
+      "tsOffsetMs": 2733,
+      "controlValue": "on"
+    },
+    {
+      "id": "s53",
+      "type": "select",
+      "fieldKey": "insurance.healthPlan",
+      "value": "gold",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#healthPlan",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"healthPlan\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Plan tier",
+            "tag": "select",
+            "inputType": "select-one",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#healthBlock > div > select",
+            "why": "structural path"
+          }
+        ],
+        "tag": "select",
+        "inputType": "select-one",
+        "name": "healthPlan",
+        "label": "Plan tier",
+        "text": "— select — Bronze Silver Gold Platinum",
+        "panel": "insurance"
+      },
+      "tsOffsetMs": 2764,
+      "optionText": "Gold"
+    },
+    {
+      "id": "s54",
+      "type": "select",
+      "fieldKey": "insurance.riders",
+      "value": [
+        "critical",
+        "dental"
+      ],
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#riders",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"riders\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Optional riders (multi-select)",
+            "tag": "select",
+            "inputType": "select-multiple",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-insurance > div:nth-of-type(3) > select",
+            "why": "structural path"
+          }
+        ],
+        "tag": "select",
+        "inputType": "select-multiple",
+        "name": "riders",
+        "label": "Optional riders (multi-select)",
+        "text": "Critical illness Disability income Accidental death Waiver of premium Dental & v",
+        "panel": "insurance"
+      },
+      "tsOffsetMs": 2780,
+      "optionText": [
+        "Critical illness",
+        "Dental & vision"
+      ]
+    },
+    {
+      "id": "s55",
+      "type": "click",
+      "fieldKey": "page.tab-prefs",
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#tab-prefs",
+            "why": "id"
+          },
+          {
+            "kind": "role",
+            "role": "tab",
+            "name": "9. Preferences",
+            "tag": "button",
+            "why": "role+name"
+          },
+          {
+            "kind": "css",
+            "sel": "body > main > nav > button:nth-of-type(9)",
+            "why": "structural path"
+          }
+        ],
+        "tag": "button",
+        "inputType": "button",
+        "name": null,
+        "label": "9. Preferences",
+        "text": "9. Preferences",
+        "panel": "page"
+      },
+      "tsOffsetMs": 2802
+    },
+    {
+      "id": "s56",
+      "type": "radio",
+      "fieldKey": "prefs.contactTime",
+      "value": "evening",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "[name=\"contactTime\"][value=\"evening\"]",
+            "why": "name+value"
+          },
+          {
+            "kind": "label",
+            "text": "Evening",
+            "tag": "input",
+            "inputType": "radio",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-prefs > fieldset > label:nth-of-type(3) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "radio",
+        "name": "contactTime",
+        "label": "Evening",
+        "text": null,
+        "panel": "prefs"
+      },
+      "tsOffsetMs": 2865
+    },
+    {
+      "id": "s57",
+      "type": "check",
+      "fieldKey": "prefs.newsletter",
+      "value": true,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#newsletter",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"newsletter\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Send me the monthly newsletter",
+            "tag": "input",
+            "inputType": "checkbox",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-prefs > div:nth-of-type(1) > label > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "checkbox",
+        "name": "newsletter",
+        "label": "Send me the monthly newsletter",
+        "text": null,
+        "panel": "prefs"
+      },
+      "tsOffsetMs": 2895,
+      "controlValue": "on"
+    },
+    {
+      "id": "s58",
+      "type": "fill",
+      "fieldKey": "prefs.availFrom",
+      "value": "2026-09-01",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#availFrom",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"availFrom\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Available from",
+            "tag": "input",
+            "inputType": "date",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-prefs > div:nth-of-type(3) > div:nth-of-type(1) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "date",
+        "name": "availFrom",
+        "label": "Available from",
+        "text": null,
+        "panel": "prefs"
+      },
+      "tsOffsetMs": 2926
+    },
+    {
+      "id": "s59",
+      "type": "fill",
+      "fieldKey": "prefs.availTo",
+      "value": "2026-12-31",
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#availTo",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"availTo\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "Available until",
+            "tag": "input",
+            "inputType": "date",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-prefs > div:nth-of-type(3) > div:nth-of-type(2) > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "date",
+        "name": "availTo",
+        "label": "Available until",
+        "text": null,
+        "panel": "prefs"
+      },
+      "tsOffsetMs": 2943
+    },
+    {
+      "id": "s60",
+      "type": "fill",
+      "fieldKey": "prefs.additionalComments",
+      "value": "No additional comments.",
+      "target": {
+        "candidates": [
+          {
+            "kind": "label",
+            "text": "Additional comments",
+            "tag": "textarea",
+            "inputType": "textarea",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-prefs > div:nth-of-type(4) > textarea",
+            "why": "structural path"
+          }
+        ],
+        "tag": "textarea",
+        "inputType": "textarea",
+        "name": null,
+        "label": "Additional comments",
+        "text": null,
+        "panel": "prefs"
+      },
+      "tsOffsetMs": 2959
+    },
+    {
+      "id": "s61",
+      "type": "click",
+      "fieldKey": "page.tab-review",
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#tab-review",
+            "why": "id"
+          },
+          {
+            "kind": "role",
+            "role": "tab",
+            "name": "10. Review",
+            "tag": "button",
+            "why": "role+name"
+          },
+          {
+            "kind": "css",
+            "sel": "body > main > nav > button:nth-of-type(10)",
+            "why": "structural path"
+          }
+        ],
+        "tag": "button",
+        "inputType": "button",
+        "name": null,
+        "label": "10. Review",
+        "text": "10. Review",
+        "panel": "page"
+      },
+      "tsOffsetMs": 2976
+    },
+    {
+      "id": "s62",
+      "type": "check",
+      "fieldKey": "review.consent",
+      "value": true,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#consent",
+            "why": "id"
+          },
+          {
+            "kind": "css",
+            "sel": "[name=\"consent\"]",
+            "why": "name"
+          },
+          {
+            "kind": "label",
+            "text": "I confirm the information above is accurate",
+            "tag": "input",
+            "inputType": "checkbox",
+            "why": "label text"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-review > div:nth-of-type(3) > label > input",
+            "why": "structural path"
+          }
+        ],
+        "tag": "input",
+        "inputType": "checkbox",
+        "name": "consent",
+        "label": "I confirm the information above is accurate",
+        "text": null,
+        "panel": "review"
+      },
+      "tsOffsetMs": 3040,
+      "controlValue": "on"
+    },
+    {
+      "id": "s63",
+      "type": "click",
+      "fieldKey": "review.submitBtn",
+      "value": null,
+      "target": {
+        "candidates": [
+          {
+            "kind": "css",
+            "sel": "#submitBtn",
+            "why": "id"
+          },
+          {
+            "kind": "role",
+            "role": "button",
+            "name": "Submit application",
+            "tag": "button",
+            "why": "role+name"
+          },
+          {
+            "kind": "css",
+            "sel": "#panel-review > div:nth-of-type(4) > button",
+            "why": "structural path"
+          }
+        ],
+        "tag": "button",
+        "inputType": "submit",
+        "name": null,
+        "label": "Submit application",
+        "text": "Submit application",
+        "panel": "review"
+      },
+      "tsOffsetMs": 3071
+    }
+  ]
+}

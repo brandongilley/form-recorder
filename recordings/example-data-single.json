@@ -1,0 +1,15 @@
+{
+  "personal.title": "mr",
+  "personal.firstName": "Bob",
+  "personal.lastName": "Marsh",
+  "personal.maritalStatus": "single",
+  "contact.email": "bob.marsh@example.com",
+  "contact.contactPref.sms": false,
+  "employer.employerSearch": "contoso",
+  "income.annualSalary": "99000",
+  "address.country": "CA",
+  "address.state": "ON",
+  "address.city": "Toronto",
+  "insurance.riders": ["disability"],
+  "prefs.newsletter": false
+}

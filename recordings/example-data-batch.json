@@ -1,0 +1,32 @@
+[
+  {
+    "personal.firstName": "Ada",
+    "personal.lastName": "Lovelace",
+    "contact.email": "ada.lovelace@example.com",
+    "employer.employerSearch": "contoso",
+    "income.annualSalary": "120000",
+    "address.country": "US",
+    "address.state": "NY",
+    "address.city": "New York"
+  },
+  {
+    "personal.firstName": "Grace",
+    "personal.lastName": "Hopper",
+    "contact.email": "grace.hopper@example.com",
+    "employer.employerSearch": "north",
+    "income.annualSalary": "140000",
+    "address.country": "GB",
+    "address.state": "ENG",
+    "address.city": "London"
+  },
+  {
+    "personal.firstName": "Alan",
+    "personal.lastName": "Turing",
+    "contact.email": "alan.turing@example.com",
+    "employer.employerSearch": "fabrikam",
+    "income.annualSalary": "160000",
+    "address.country": "AU",
+    "address.state": "VIC",
+    "address.city": "Melbourne"
+  }
+]

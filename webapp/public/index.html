@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding Application — Recorder Test Form</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Onboarding Application</h1>
+  <p class="sub">Test target for the form recorder &amp; replayer</p>
+</header>
+
+<main class="shell">
+
+  <nav class="tabs" role="tablist" aria-label="Application sections">
+    <button type="button" role="tab" class="tab" data-tab="personal"   aria-selected="true"  id="tab-personal">1. Personal</button>
+    <button type="button" role="tab" class="tab" data-tab="contact"    aria-selected="false" id="tab-contact">2. Contact</button>
+    <button type="button" role="tab" class="tab" data-tab="employer"   aria-selected="false" id="tab-employer">3. Employer</button>
+    <button type="button" role="tab" class="tab" data-tab="employment" aria-selected="false" id="tab-employment">4. Employment</button>
+    <button type="button" role="tab" class="tab" data-tab="income"     aria-selected="false" id="tab-income">5. Income</button>
+    <button type="button" role="tab" class="tab" data-tab="address"    aria-selected="false" id="tab-address">6. Address</button>
+    <button type="button" role="tab" class="tab" data-tab="assets"     aria-selected="false" id="tab-assets">7. Assets</button>
+    <button type="button" role="tab" class="tab" data-tab="insurance"  aria-selected="false" id="tab-insurance">8. Insurance</button>
+    <button type="button" role="tab" class="tab" data-tab="prefs"      aria-selected="false" id="tab-prefs">9. Preferences</button>
+    <button type="button" role="tab" class="tab" data-tab="review"     aria-selected="false" id="tab-review">10. Review</button>
+  </nav>
+
+  <form id="app" novalidate>
+
+    <!-- ================= 1. PERSONAL ================= -->
+    <section class="panel" id="panel-personal" data-panel="personal" role="tabpanel" aria-labelledby="tab-personal">
+      <h2>Personal details</h2>
+
+      <fieldset class="group">
+        <legend>Title</legend>
+        <label class="opt"><input type="radio" name="title" value="mr"> Mr</label>
+        <label class="opt"><input type="radio" name="title" value="ms"> Ms</label>
+        <label class="opt"><input type="radio" name="title" value="mx"> Mx</label>
+        <label class="opt"><input type="radio" name="title" value="dr"> Dr</label>
+      </fieldset>
+
+      <div class="row">
+        <div class="field">
+          <label for="firstName">First name <span class="req">*</span></label>
+          <input type="text" id="firstName" name="firstName" data-required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="middleName">Middle name</label>
+          <input type="text" id="middleName" name="middleName" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="lastName">Last name <span class="req">*</span></label>
+          <input type="text" id="lastName" name="lastName" data-required autocomplete="off">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="dob">Date of birth <span class="req">*</span></label>
+          <input type="date" id="dob" name="dob" data-required>
+        </div>
+        <div class="field">
+          <label for="maritalStatus">Marital status</label>
+          <select id="maritalStatus" name="maritalStatus">
+            <option value="">— select —</option>
+            <option value="single">Single</option>
+            <option value="married">Married</option>
+            <option value="divorced">Divorced</option>
+            <option value="widowed">Widowed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dependents">Number of dependents</label>
+          <input type="number" id="dependents" name="dependents" min="0" max="12" step="1">
+        </div>
+      </div>
+
+      <div class="nav"><button type="button" class="next" data-next="contact">Next: Contact →</button></div>
+    </section>
+
+    <!-- ================= 2. CONTACT ================= -->
+    <section class="panel" id="panel-contact" data-panel="contact" role="tabpanel" aria-labelledby="tab-contact" hidden>
+      <h2>Contact information</h2>
+
+      <div class="row">
+        <div class="field">
+          <label for="email">Email address <span class="req">*</span></label>
+          <input type="email" id="email" name="email" data-required autocomplete="off">
+        </div>
+
+        <!--
+          Deliberately awkward: no name attribute, a generated-looking id, and the
+          real input buried inside three wrapper divs. Forces the selector engine
+          off the happy path and onto label association.
+        -->
+        <div class="field">
+          <label for="ctl-2264">Mobile phone</label>
+          <div class="tf">
+            <div class="tf__control">
+              <div class="tf__inner">
+                <input type="tel" id="ctl-2264" placeholder="(555) 000-0000" autocomplete="off">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <fieldset class="group">
+        <legend>Preferred contact methods</legend>
+        <label class="opt"><input type="checkbox" name="contactPref" value="email"> Email</label>
+        <label class="opt"><input type="checkbox" name="contactPref" value="phone"> Phone</label>
+        <label class="opt"><input type="checkbox" name="contactPref" value="sms"> Text message</label>
+        <label class="opt"><input type="checkbox" name="contactPref" value="mail"> Postal mail</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="notes">Notes for our team</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+      </div>
+
+      <div class="nav"><button type="button" class="next" data-next="employer">Next: Employer →</button></div>
+    </section>
+
+    <!-- ================= 3. EMPLOYER (async lookup) ================= -->
+    <section class="panel" id="panel-employer" data-panel="employer" role="tabpanel" aria-labelledby="tab-employer" hidden>
+      <h2>Employer lookup</h2>
+      <p class="hint">Type at least 3 characters. The directory search is slow on purpose (~800ms).
+        Try <code>contoso</code>, <code>north</code>, or <code>fabrikam</code>.</p>
+
+      <div class="field lookup">
+        <label for="employerSearch">Search employer directory <span class="req">*</span></label>
+        <div class="lookup__box">
+          <input type="text" id="employerSearch" name="employerSearch" autocomplete="off"
+                 aria-autocomplete="list" aria-controls="employerResults" aria-expanded="false">
+          <span class="spinner" id="employerSpinner" hidden aria-label="Searching"></span>
+        </div>
+        <ul class="results" id="employerResults" role="listbox" hidden></ul>
+        <p class="status" id="employerStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="row resolved" id="employerResolved" hidden>
+        <div class="field">
+          <label for="employerName">Employer name</label>
+          <input type="text" id="employerName" name="employerName" readonly>
+        </div>
+        <div class="field">
+          <label for="employerEin">EIN</label>
+          <input type="text" id="employerEin" name="employerEin" readonly>
+        </div>
+        <div class="field">
+          <label for="employerCity">Location</label>
+          <input type="text" id="employerCity" name="employerCity" readonly>
+        </div>
+      </div>
+
+      <div class="nav"><button type="button" class="next" data-next="employment">Next: Employment →</button></div>
+    </section>
+
+    <!-- ================= 4. EMPLOYMENT (conditional fieldset) ================= -->
+    <section class="panel" id="panel-employment" data-panel="employment" role="tabpanel" aria-labelledby="tab-employment" hidden>
+      <h2>Employment status</h2>
+
+      <fieldset class="group">
+        <legend>Current status <span class="req">*</span></legend>
+        <label class="opt"><input type="radio" name="status" value="employed" data-required> Employed</label>
+        <label class="opt"><input type="radio" name="status" value="self-employed"> Self-employed</label>
+        <label class="opt"><input type="radio" name="status" value="unemployed"> Unemployed</label>
+        <label class="opt"><input type="radio" name="status" value="retired"> Retired</label>
+        <label class="opt"><input type="radio" name="status" value="student"> Student</label>
+      </fieldset>
+
+      <div class="row">
+        <div class="field">
+          <label for="yearsAtEmployer">Years in current role</label>
+          <input type="number" id="yearsAtEmployer" name="yearsAtEmployer" min="0" max="60" step="1">
+        </div>
+        <div class="field">
+          <label for="jobTitle">Job title</label>
+          <input type="text" id="jobTitle" name="jobTitle" autocomplete="off">
+        </div>
+      </div>
+
+      <!-- Revealed only when status = self-employed -->
+      <fieldset class="group conditional" id="selfEmployedBlock" hidden>
+        <legend>Business details</legend>
+        <div class="row">
+          <div class="field">
+            <label for="businessName">Business name</label>
+            <input type="text" id="businessName" name="businessName" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="businessType">Business structure</label>
+            <select id="businessType" name="businessType">
+              <option value="">— select —</option>
+              <option value="sole">Sole proprietorship</option>
+              <option value="llc">LLC</option>
+              <option value="scorp">S-Corporation</option>
+              <option value="partnership">Partnership</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="yearsTrading">Years trading</label>
+            <input type="number" id="yearsTrading" name="yearsTrading" min="0" max="99" step="1">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="nav"><button type="button" class="next" data-next="income">Next: Income →</button></div>
+    </section>
+
+    <!-- ================= 5. INCOME ================= -->
+    <section class="panel" id="panel-income" data-panel="income" role="tabpanel" aria-labelledby="tab-income" hidden>
+      <h2>Income</h2>
+
+      <div class="row">
+        <div class="field">
+          <label for="annualSalary">Annual base salary (USD)</label>
+          <input type="number" id="annualSalary" name="annualSalary" min="0" step="1000">
+        </div>
+
+        <!-- Deliberately awkward: generated id, no name. -->
+        <div class="field">
+          <label for="ctl-8471">Annual bonus (USD)</label>
+          <input type="text" id="ctl-8471" inputmode="numeric" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="payFrequency">Pay frequency</label>
+          <select id="payFrequency" name="payFrequency">
+            <option value="">— select —</option>
+            <option value="weekly">Weekly</option>
+            <option value="biweekly">Every two weeks</option>
+            <option value="semimonthly">Twice a month</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="riskTolerance">Investment risk tolerance: <output id="riskOut">50</output></label>
+        <input type="range" id="riskTolerance" name="riskTolerance" min="0" max="100" step="5" value="50">
+      </div>
+
+      <div class="field">
+        <label class="opt"><input type="checkbox" id="otherIncome" name="otherIncome"> I have other sources of income</label>
+      </div>
+
+      <div class="field conditional" id="otherIncomeBlock" hidden>
+        <label for="otherIncomeSource">Describe your other income</label>
+        <input type="text" id="otherIncomeSource" name="otherIncomeSource" autocomplete="off">
+      </div>
+
+      <div class="nav"><button type="button" class="next" data-next="address">Next: Address →</button></div>
+    </section>
+
+    <!-- ================= 6. ADDRESS (dependent select) ================= -->
+    <section class="panel" id="panel-address" data-panel="address" role="tabpanel" aria-labelledby="tab-address" hidden>
+      <h2>Mailing address</h2>
+
+      <div class="field">
+        <label for="line1">Address line 1</label>
+        <input type="text" id="line1" name="line1" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="line2">Address line 2</label>
+        <input type="text" id="line2" name="line2" autocomplete="off">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="country">Country <span class="req">*</span></label>
+          <select id="country" name="country" data-required>
+            <option value="">— select —</option>
+            <option value="US">United States</option>
+            <option value="CA">Canada</option>
+            <option value="GB">United Kingdom</option>
+            <option value="AU">Australia</option>
+          </select>
+        </div>
+        <div class="field">
+          <!-- Options are repopulated whenever country changes. -->
+          <label for="state">State / Province / Region</label>
+          <select id="state" name="state" disabled>
+            <option value="">— select a country first —</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="postalCode">Postal code</label>
+          <input type="text" id="postalCode" name="postalCode" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="opt"><input type="checkbox" id="sameAsBilling" name="sameAsBilling"> Billing address is the same</label>
+      </div>
+
+      <div class="nav"><button type="button" class="next" data-next="assets">Next: Assets →</button></div>
+    </section>
+
+    <!-- ================= 7. ASSETS (repeater) ================= -->
+    <section class="panel" id="panel-assets" data-panel="assets" role="tabpanel" aria-labelledby="tab-assets" hidden>
+      <h2>Assets</h2>
+      <p class="hint">Rows are created dynamically — replay has to wait for each new row to exist.</p>
+
+      <table class="repeater">
+        <thead>
+          <tr><th>Type</th><th>Estimated value (USD)</th><th>Description</th><th></th></tr>
+        </thead>
+        <tbody id="assetRows"></tbody>
+      </table>
+
+      <!-- No name, generated id: must be found by its accessible name. -->
+      <button type="button" id="ctl-5518" class="secondary">Add asset</button>
+
+      <div class="nav"><button type="button" class="next" data-next="insurance">Next: Insurance →</button></div>
+    </section>
+
+    <!-- ================= 8. INSURANCE ================= -->
+    <section class="panel" id="panel-insurance" data-panel="insurance" role="tabpanel" aria-labelledby="tab-insurance" hidden>
+      <h2>Insurance</h2>
+
+      <div class="field">
+        <label class="opt"><input type="checkbox" id="hasLife" name="hasLife"> I hold a life insurance policy</label>
+      </div>
+      <fieldset class="group conditional" id="lifeBlock" hidden>
+        <legend>Life policy</legend>
+        <div class="row">
+          <div class="field">
+            <label for="lifeProvider">Provider</label>
+            <input type="text" id="lifeProvider" name="lifeProvider" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="lifeCoverage">Coverage amount (USD)</label>
+            <input type="number" id="lifeCoverage" name="lifeCoverage" min="0" step="10000">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label class="opt"><input type="checkbox" id="hasHealth" name="hasHealth"> I hold a health insurance policy</label>
+      </div>
+      <fieldset class="group conditional" id="healthBlock" hidden>
+        <legend>Health policy</legend>
+        <div class="field">
+          <label for="healthPlan">Plan tier</label>
+          <select id="healthPlan" name="healthPlan">
+            <option value="">— select —</option>
+            <option value="bronze">Bronze</option>
+            <option value="silver">Silver</option>
+            <option value="gold">Gold</option>
+            <option value="platinum">Platinum</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="riders">Optional riders (multi-select)</label>
+        <select id="riders" name="riders" multiple size="5">
+          <option value="critical">Critical illness</option>
+          <option value="disability">Disability income</option>
+          <option value="accidental">Accidental death</option>
+          <option value="waiver">Waiver of premium</option>
+          <option value="dental">Dental &amp; vision</option>
+        </select>
+      </div>
+
+      <div class="nav"><button type="button" class="next" data-next="prefs">Next: Preferences →</button></div>
+    </section>
+
+    <!-- ================= 9. PREFERENCES ================= -->
+    <section class="panel" id="panel-prefs" data-panel="prefs" role="tabpanel" aria-labelledby="tab-prefs" hidden>
+      <h2>Preferences</h2>
+
+      <fieldset class="group">
+        <legend>Best time to reach you</legend>
+        <label class="opt"><input type="radio" name="contactTime" value="morning"> Morning</label>
+        <label class="opt"><input type="radio" name="contactTime" value="afternoon"> Afternoon</label>
+        <label class="opt"><input type="radio" name="contactTime" value="evening"> Evening</label>
+      </fieldset>
+
+      <div class="field">
+        <label class="opt"><input type="checkbox" id="newsletter" name="newsletter"> Send me the monthly newsletter</label>
+      </div>
+      <div class="field">
+        <label class="opt"><input type="checkbox" id="dataSharing" name="dataSharing"> Share my data with partner firms</label>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="availFrom">Available from</label>
+          <input type="date" id="availFrom" name="availFrom">
+        </div>
+        <div class="field">
+          <label for="availTo">Available until</label>
+          <input type="date" id="availTo" name="availTo">
+        </div>
+      </div>
+
+      <!-- Deliberately awkward: generated id, no name. -->
+      <div class="field">
+        <label for="ctl-3390">Additional comments</label>
+        <textarea id="ctl-3390" rows="4"></textarea>
+      </div>
+
+      <div class="nav"><button type="button" class="next" data-next="review">Next: Review →</button></div>
+    </section>
+
+    <!-- ================= 10. REVIEW ================= -->
+    <section class="panel" id="panel-review" data-panel="review" role="tabpanel" aria-labelledby="tab-review" hidden>
+      <h2>Review &amp; submit</h2>
+
+      <div class="summary" id="summary" aria-live="polite"></div>
+
+      <div class="errors" id="errorBox" hidden>
+        <strong>Please fix the following before submitting:</strong>
+        <ul id="errorList"></ul>
+      </div>
+
+      <div class="field">
+        <label class="opt">
+          <input type="checkbox" id="consent" name="consent" data-required>
+          I confirm the information above is accurate <span class="req">*</span>
+        </label>
+      </div>
+
+      <div class="nav">
+        <button type="submit" id="submitBtn" class="primary">Submit application</button>
+      </div>
+
+      <div class="receipt" id="receipt" hidden>
+        <h3>Application received</h3>
+        <p>Confirmation: <code id="confirmationId"></code></p>
+        <p class="hint">Saved to <code id="receiptFile"></code> under <code>webapp/submissions/</code>.</p>
+      </div>
+    </section>
+
+  </form>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
