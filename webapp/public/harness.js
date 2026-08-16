@@ -22,6 +22,7 @@
   const ENGINE_FILES = [
     '/ext/lib/schema.js',
     '/ext/content/selector.js',
+    '/ext/content/picker.js',
     '/ext/content/recorder.js',
     '/ext/content/player.js'
   ];

@@ -57,6 +57,15 @@
         </div>
       </div>
 
+      <!-- Yes / No / Unknown — option order varies from group to group on purpose,
+           so nothing can find "No" by position. Order here: Yes, No, Unknown. -->
+      <fieldset class="group">
+        <legend>Have you been known by any other name?</legend>
+        <label class="opt"><input type="radio" name="usedOtherNames" value="yes"> Yes</label>
+        <label class="opt"><input type="radio" name="usedOtherNames" value="no"> No</label>
+        <label class="opt"><input type="radio" name="usedOtherNames" value="unknown"> Unknown</label>
+      </fieldset>
+
       <div class="row">
         <div class="field">
           <label for="dob">Date of birth <span class="req">*</span></label>
@@ -77,6 +86,14 @@
           <input type="number" id="dependents" name="dependents" min="0" max="12" step="1">
         </div>
       </div>
+
+      <!-- Order: Unknown, No, Yes -->
+      <fieldset class="group">
+        <legend>Are you a tax resident of this country?</legend>
+        <label class="opt"><input type="radio" name="usTaxResident" value="unknown"> Unknown</label>
+        <label class="opt"><input type="radio" name="usTaxResident" value="no"> No</label>
+        <label class="opt"><input type="radio" name="usTaxResident" value="yes"> Yes</label>
+      </fieldset>
 
       <div class="nav"><button type="button" class="next" data-next="contact">Next: Contact →</button></div>
     </section>
@@ -114,6 +131,22 @@
         <label class="opt"><input type="checkbox" name="contactPref" value="phone"> Phone</label>
         <label class="opt"><input type="checkbox" name="contactPref" value="sms"> Text message</label>
         <label class="opt"><input type="checkbox" name="contactPref" value="mail"> Postal mail</label>
+      </fieldset>
+
+      <!-- Order: No, Yes, Unknown -->
+      <fieldset class="group">
+        <legend>May we contact you at work?</legend>
+        <label class="opt"><input type="radio" name="contactAtWork" value="no"> No</label>
+        <label class="opt"><input type="radio" name="contactAtWork" value="yes"> Yes</label>
+        <label class="opt"><input type="radio" name="contactAtWork" value="unknown"> Unknown</label>
+      </fieldset>
+
+      <!-- Order: Yes, Unknown, No -->
+      <fieldset class="group">
+        <legend>Is your mailing address the same as your home address?</legend>
+        <label class="opt"><input type="radio" name="mailSameAsHome" value="yes"> Yes</label>
+        <label class="opt"><input type="radio" name="mailSameAsHome" value="unknown"> Unknown</label>
+        <label class="opt"><input type="radio" name="mailSameAsHome" value="no"> No</label>
       </fieldset>
 
       <div class="field">
@@ -156,6 +189,22 @@
         </div>
       </div>
 
+      <!-- Order: Unknown, Yes, No -->
+      <fieldset class="group">
+        <legend>Do you own more than 5% of this employer?</legend>
+        <label class="opt"><input type="radio" name="ownsEmployerStake" value="unknown"> Unknown</label>
+        <label class="opt"><input type="radio" name="ownsEmployerStake" value="yes"> Yes</label>
+        <label class="opt"><input type="radio" name="ownsEmployerStake" value="no"> No</label>
+      </fieldset>
+
+      <!-- Order: No, Unknown, Yes -->
+      <fieldset class="group">
+        <legend>Is this employer a government entity?</legend>
+        <label class="opt"><input type="radio" name="employerGovt" value="no"> No</label>
+        <label class="opt"><input type="radio" name="employerGovt" value="unknown"> Unknown</label>
+        <label class="opt"><input type="radio" name="employerGovt" value="yes"> Yes</label>
+      </fieldset>
+
       <div class="nav"><button type="button" class="next" data-next="employment">Next: Employment →</button></div>
     </section>
 
@@ -183,9 +232,36 @@
         </div>
       </div>
 
+      <!-- Order: Yes, No, Unknown -->
+      <fieldset class="group">
+        <legend>Are you currently in a probationary period?</legend>
+        <label class="opt"><input type="radio" name="onProbation" value="yes"> Yes</label>
+        <label class="opt"><input type="radio" name="onProbation" value="no"> No</label>
+        <label class="opt"><input type="radio" name="onProbation" value="unknown"> Unknown</label>
+      </fieldset>
+
+      <!-- Order: No, Yes, Unknown. Pre-answered "Yes", so anything that sets
+           every "No" has to overwrite a deliberate answer here. -->
+      <fieldset class="group">
+        <legend>Do you hold a second job?</legend>
+        <label class="opt"><input type="radio" name="secondJob" value="no"> No</label>
+        <label class="opt"><input type="radio" name="secondJob" value="yes" checked> Yes</label>
+        <label class="opt"><input type="radio" name="secondJob" value="unknown"> Unknown</label>
+      </fieldset>
+
       <!-- Revealed only when status = self-employed -->
       <fieldset class="group conditional" id="selfEmployedBlock" hidden>
         <legend>Business details</legend>
+
+        <!-- Order: Unknown, No, Yes. Inside a conditional block: only reachable
+             once "Self-employed" is chosen. -->
+        <fieldset class="group">
+          <legend>Is the business registered for VAT?</legend>
+          <label class="opt"><input type="radio" name="businessVat" value="unknown"> Unknown</label>
+          <label class="opt"><input type="radio" name="businessVat" value="no"> No</label>
+          <label class="opt"><input type="radio" name="businessVat" value="yes"> Yes</label>
+        </fieldset>
+
         <div class="row">
           <div class="field">
             <label for="businessName">Business name</label>
@@ -244,6 +320,22 @@
         <input type="range" id="riskTolerance" name="riskTolerance" min="0" max="100" step="5" value="50">
       </div>
 
+      <!-- Order: Yes, Unknown, No -->
+      <fieldset class="group">
+        <legend>Has your income changed in the last 12 months?</legend>
+        <label class="opt"><input type="radio" name="incomeChanged" value="yes"> Yes</label>
+        <label class="opt"><input type="radio" name="incomeChanged" value="unknown"> Unknown</label>
+        <label class="opt"><input type="radio" name="incomeChanged" value="no"> No</label>
+      </fieldset>
+
+      <!-- Order: No, Unknown, Yes -->
+      <fieldset class="group">
+        <legend>Do you receive income from overseas?</legend>
+        <label class="opt"><input type="radio" name="overseasIncome" value="no"> No</label>
+        <label class="opt"><input type="radio" name="overseasIncome" value="unknown"> Unknown</label>
+        <label class="opt"><input type="radio" name="overseasIncome" value="yes"> Yes</label>
+      </fieldset>
+
       <div class="field">
         <label class="opt"><input type="checkbox" id="otherIncome" name="otherIncome"> I have other sources of income</label>
       </div>
@@ -297,6 +389,23 @@
         </div>
       </div>
 
+      <!-- Order: Unknown, Yes, No -->
+      <fieldset class="group">
+        <legend>Have you moved in the last three years?</legend>
+        <label class="opt"><input type="radio" name="movedRecently" value="unknown"> Unknown</label>
+        <label class="opt"><input type="radio" name="movedRecently" value="yes"> Yes</label>
+        <label class="opt"><input type="radio" name="movedRecently" value="no"> No</label>
+      </fieldset>
+
+      <!-- Order: Yes, No, Unknown. Pre-answered "No" already, so a sweep should
+           count it as nothing to do rather than as a change. -->
+      <fieldset class="group">
+        <legend>Is this address a PO box?</legend>
+        <label class="opt"><input type="radio" name="poBox" value="yes"> Yes</label>
+        <label class="opt"><input type="radio" name="poBox" value="no" checked> No</label>
+        <label class="opt"><input type="radio" name="poBox" value="unknown"> Unknown</label>
+      </fieldset>
+
       <div class="field">
         <label class="opt"><input type="checkbox" id="sameAsBilling" name="sameAsBilling"> Billing address is the same</label>
       </div>
@@ -319,6 +428,22 @@
       <!-- No name, generated id: must be found by its accessible name. -->
       <button type="button" id="ctl-5518" class="secondary">Add asset</button>
 
+      <!-- Order: No, Yes, Unknown -->
+      <fieldset class="group">
+        <legend>Do you hold assets outside your country of residence?</legend>
+        <label class="opt"><input type="radio" name="foreignAssets" value="no"> No</label>
+        <label class="opt"><input type="radio" name="foreignAssets" value="yes"> Yes</label>
+        <label class="opt"><input type="radio" name="foreignAssets" value="unknown"> Unknown</label>
+      </fieldset>
+
+      <!-- Order: Unknown, No, Yes -->
+      <fieldset class="group">
+        <legend>Are any of these assets jointly owned?</legend>
+        <label class="opt"><input type="radio" name="jointAssets" value="unknown"> Unknown</label>
+        <label class="opt"><input type="radio" name="jointAssets" value="no"> No</label>
+        <label class="opt"><input type="radio" name="jointAssets" value="yes"> Yes</label>
+      </fieldset>
+
       <div class="nav"><button type="button" class="next" data-next="insurance">Next: Insurance →</button></div>
     </section>
 
@@ -329,8 +454,33 @@
       <div class="field">
         <label class="opt"><input type="checkbox" id="hasLife" name="hasLife"> I hold a life insurance policy</label>
       </div>
+      <!-- Order: Yes, No, Unknown. Pre-answered "Yes". -->
+      <fieldset class="group">
+        <legend>Have you claimed on any policy in the last five years?</legend>
+        <label class="opt"><input type="radio" name="claimed5y" value="yes" checked> Yes</label>
+        <label class="opt"><input type="radio" name="claimed5y" value="no"> No</label>
+        <label class="opt"><input type="radio" name="claimed5y" value="unknown"> Unknown</label>
+      </fieldset>
+
+      <!-- Order: No, Unknown, Yes -->
+      <fieldset class="group">
+        <legend>Do you smoke or vape?</legend>
+        <label class="opt"><input type="radio" name="smokes" value="no"> No</label>
+        <label class="opt"><input type="radio" name="smokes" value="unknown"> Unknown</label>
+        <label class="opt"><input type="radio" name="smokes" value="yes"> Yes</label>
+      </fieldset>
+
       <fieldset class="group conditional" id="lifeBlock" hidden>
         <legend>Life policy</legend>
+
+        <!-- Order: Yes, Unknown, No. Only reachable once the life policy box is ticked. -->
+        <fieldset class="group">
+          <legend>Is the policy written in trust?</legend>
+          <label class="opt"><input type="radio" name="policyInTrust" value="yes"> Yes</label>
+          <label class="opt"><input type="radio" name="policyInTrust" value="unknown"> Unknown</label>
+          <label class="opt"><input type="radio" name="policyInTrust" value="no"> No</label>
+        </fieldset>
+
         <div class="row">
           <div class="field">
             <label for="lifeProvider">Provider</label>
@@ -385,6 +535,39 @@
         <label class="opt"><input type="radio" name="contactTime" value="evening"> Evening</label>
       </fieldset>
 
+      <!-- Order: Unknown, Yes, No -->
+      <fieldset class="group">
+        <legend>Happy to receive marketing?</legend>
+        <label class="opt"><input type="radio" name="marketingOptIn" value="unknown"> Unknown</label>
+        <label class="opt"><input type="radio" name="marketingOptIn" value="yes"> Yes</label>
+        <label class="opt"><input type="radio" name="marketingOptIn" value="no"> No</label>
+      </fieldset>
+
+      <!-- Order: No, Yes, Unknown -->
+      <fieldset class="group">
+        <legend>Would you take part in product research?</legend>
+        <label class="opt"><input type="radio" name="researchOptIn" value="no"> No</label>
+        <label class="opt"><input type="radio" name="researchOptIn" value="yes"> Yes</label>
+        <label class="opt"><input type="radio" name="researchOptIn" value="unknown"> Unknown</label>
+      </fieldset>
+
+      <!-- Decoy: "No preference" begins with No but is not a No answer. Anything
+           matching on prefix rather than the whole label will wrongly pick it. -->
+      <fieldset class="group">
+        <legend>Preferred language</legend>
+        <label class="opt"><input type="radio" name="language" value="en"> English</label>
+        <label class="opt"><input type="radio" name="language" value="es"> Spanish</label>
+        <label class="opt"><input type="radio" name="language" value="none"> No preference</label>
+      </fieldset>
+
+      <!-- Locked until an adviser reviews it: a sweep must leave it alone. -->
+      <fieldset class="group">
+        <legend>Accessibility adjustments required?</legend>
+        <label class="opt"><input type="radio" name="adjustments" value="yes" disabled> Yes</label>
+        <label class="opt"><input type="radio" name="adjustments" value="no" disabled> No</label>
+        <label class="opt"><input type="radio" name="adjustments" value="unknown" disabled> Unknown</label>
+      </fieldset>
+
       <div class="field">
         <label class="opt"><input type="checkbox" id="newsletter" name="newsletter"> Send me the monthly newsletter</label>
       </div>
@@ -422,6 +605,22 @@
         <strong>Please fix the following before submitting:</strong>
         <ul id="errorList"></ul>
       </div>
+
+      <!-- Order: No, Unknown, Yes -->
+      <fieldset class="group">
+        <legend>Has anything changed since you started this application?</legend>
+        <label class="opt"><input type="radio" name="anythingChanged" value="no"> No</label>
+        <label class="opt"><input type="radio" name="anythingChanged" value="unknown"> Unknown</label>
+        <label class="opt"><input type="radio" name="anythingChanged" value="yes"> Yes</label>
+      </fieldset>
+
+      <!-- Order: Unknown, No, Yes -->
+      <fieldset class="group">
+        <legend>Would you like a copy emailed to you?</legend>
+        <label class="opt"><input type="radio" name="emailCopy" value="unknown"> Unknown</label>
+        <label class="opt"><input type="radio" name="emailCopy" value="no"> No</label>
+        <label class="opt"><input type="radio" name="emailCopy" value="yes"> Yes</label>
+      </fieldset>
 
       <div class="field">
         <label class="opt">

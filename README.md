@@ -45,11 +45,12 @@ Open <http://localhost:5173>.
 
 | Shortcut | Action |
 |---|---|
-| `Ctrl+Shift+Y` | Replay the selected recording on the current tab. Press again while it runs to abort. |
+| `Ctrl+Shift+Y` | Replay on the current tab. Press again while it runs to abort. |
 | `Ctrl+Shift+U` | Start / stop recording on the current tab. |
 
-No popup needed. The shortcut replays whichever recording is selected in the picker, using the replay
-mode and options you last chose in the popup — so if you last ran "With data", the shortcut does too.
+No popup needed. The shortcut uses the replay mode and options you last chose in the popup — so if you
+last ran "With data", the shortcut does too, and if you last ran **Auto**, the shortcut reads the
+category field and picks the recording for you.
 The popup's Shortcuts panel always shows the current mode, and reads back the *actual* key bindings
 rather than the suggested ones.
 
@@ -90,6 +91,43 @@ The file write needs the `downloads` permission, and goes out as a `data:` URL b
 have no `URL.createObjectURL`. Filenames are sanitised for Windows: reserved characters become `-`,
 control characters are dropped, device names like `con` get a suffix (`con.json` cannot exist on
 Windows), and the name is capped at 120 characters. Non-ASCII names survive intact.
+
+---
+
+## Auto mode — let the page choose the recording
+
+Instead of picking a recording yourself, you can have the extension read one field on the page and run
+whichever recording carries the matching **category**.
+
+**Setting it up**
+
+1. Give each recording a category: select it, type into the **Category** box, press **Save**. That works
+   on recordings you already have — no re-recording. The box autocompletes from categories already in use.
+2. In the **Auto mode** panel, press **Pick field**. The popup closes and the page enters a picker: hover
+   to highlight, and the banner shows what each element currently reads. Click the field that decides the
+   category. `Esc` cancels.
+3. Choose how to match — the field value **equals** / **contains** / **starts with** the category.
+4. Press **Test**. It reads the field and tells you which recording it *would* run, without running it.
+
+**Using it:** press **Auto** in the popup, or set auto as the last-used mode and just hit `Ctrl+Shift+Y`.
+It reads the field, selects the recording, and replays it. You can still pick a recording from the
+dropdown and replay it directly whenever you want — auto is an extra button, not a mode switch.
+
+Details worth knowing:
+
+- **Selects report their visible text, not their value.** A `<select>` showing "Canada" with
+  `value="CA"` routes on `Canada`, because that's what you'd naturally type as a category. Text inputs
+  report their value; non-form elements report their text content; a checked radio reports its label.
+- **Matching ignores case and extra whitespace.** `  AUTO   RENEWAL  ` matches `auto renewal`.
+- **Under `contains`, the most specific category wins.** With categories `auto` and `auto renewal`, a
+  field reading "Auto Renewal Notice" runs the `auto renewal` recording — not whichever happened to be
+  saved first.
+- **Failures are explicit, never silent.** No field chosen, field missing from the page, field empty,
+  no category matches (it lists the ones it knows), or two recordings sharing a category — each stops
+  the replay with a message rather than guessing. Nothing runs unless the routing is unambiguous.
+- The picker **swallows the whole mouse sequence**, so nominating a tab, a checkbox, or the submit
+  button doesn't also press it.
+- The category is stored on the recording itself, so it travels with the exported JSON.
 
 ---
 
@@ -280,6 +318,9 @@ other field may differ**. Exit code 0 for pass, 1 for fail.
 | Record 16 steps stopping short of submit, then replay | 16/16 replayed, **nothing submitted** — safe to rehearse |
 | Append the submit click to that recording | Added as `s17`, ids unique, timeline still increasing |
 | Reload and replay the extended 17-step recording | Submitted successfully |
+| Route on a `<select>` across 4 values | Read the visible text and chose the right recording each time; unknown value correctly matched nothing |
+| 8 category-matching cases | Specificity, case/whitespace, exact vs contains vs startsWith, duplicates flagged ambiguous, empty never matches — all pass |
+| Pick a tab, a checkbox, and the submit button | All three captured, and **none of them activated** |
 
 ---
 

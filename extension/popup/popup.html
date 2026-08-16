@@ -20,6 +20,21 @@
   <div class="meta" id="pageMeta"></div>
 </section>
 
+<!--
+  Shortcuts to the four things used most often, so none of them needs a scroll.
+  Every button here is a proxy: it forwards its click to the real control below
+  and mirrors that control's disabled state, so there is one implementation of
+  each action and no chance of the two rows disagreeing.
+-->
+<section class="block quickbar">
+  <div class="btnrow">
+    <button id="qAuto" data-proxy="btnAuto" title="Replay — recording chosen by the category field">Auto</button>
+    <button id="qReplay" data-proxy="btnReplay" title="Replay the selected recording verbatim">Replay</button>
+    <button id="qMarkNo" data-proxy="btnMarkNo" title="Select every radio labelled “No”">All “No”</button>
+    <button id="qPdf" data-proxy="btnPdfImport" title="Import a PDF and copy its text">PDF</button>
+  </div>
+</section>
+
 <section class="block">
   <div class="rowhead">
     <span>Recordings</span>
@@ -32,8 +47,13 @@
 
   <div class="saverow">
     <input type="text" id="saveName" placeholder="Name this recording" autocomplete="off">
+  </div>
+  <div class="saverow">
+    <input type="text" id="saveCategory" placeholder="Category (for auto mode)" autocomplete="off"
+           list="categoryList">
     <button id="btnSaveNamed" disabled>Save</button>
   </div>
+  <datalist id="categoryList"></datalist>
   <div class="meta" id="saveMeta">Saving under an existing name replaces it.</div>
 
   <div class="btnrow">
@@ -64,6 +84,58 @@
 </section>
 
 <section class="block">
+  <div class="rowhead">
+    <span>Auto mode</span>
+    <span class="count" id="probeState">no field chosen</span>
+  </div>
+  <div class="meta">Auto mode reads one field on the page and runs whichever recording carries the
+    matching category.</div>
+
+  <div class="probe" id="probeInfo" hidden>
+    <div class="probe__label" id="probeLabel"></div>
+    <div class="meta" id="probeSample"></div>
+  </div>
+
+  <label class="slider">Match when the field value
+    <select id="matchMode" class="picker">
+      <option value="exact">equals the category</option>
+      <option value="contains">contains the category</option>
+      <option value="startsWith">starts with the category</option>
+    </select>
+  </label>
+
+  <div class="btnrow">
+    <button id="btnPickField">Pick field</button>
+    <button id="btnTestRoute" disabled>Test</button>
+    <button id="btnClearProbe" disabled>Clear</button>
+  </div>
+
+  <div class="routing" id="routingResult" hidden></div>
+</section>
+
+<section class="block">
+  <div class="rowhead"><span>Quick fill</span></div>
+  <div class="meta" id="noMeta">Selects every radio labelled “No”. Never recorded, even mid-recording.</div>
+  <label class="opt"><input type="checkbox" id="optWalkTabs" checked>
+    Open every tab first (for steps that load on demand)</label>
+  <div class="btnrow">
+    <button id="btnPreviewNo">Preview</button>
+    <button id="btnMarkNo">Mark all “No”</button>
+  </div>
+  <pre class="keys" id="noList" hidden></pre>
+</section>
+
+<section class="block">
+  <div class="rowhead"><span>PDF to clipboard</span></div>
+  <div class="meta" id="pdfMeta">Pick a saved PDF and its full text goes to the clipboard.</div>
+  <div class="btnrow">
+    <button id="btnPdfImport">Import PDF</button>
+    <button id="btnPdfCopy" hidden>Copy</button>
+  </div>
+  <input type="file" id="filePdf" accept=".pdf,application/pdf" hidden>
+</section>
+
+<section class="block">
   <div class="rowhead"><span>Data file</span><span class="count" id="dataCount">none</span></div>
   <div class="meta" id="dataMeta">Replay uses the recorded values unless a data file overrides them by field key.</div>
   <div class="btnrow">
@@ -90,6 +162,7 @@
 
   <div class="btnrow">
     <button id="btnReplay" class="go" disabled>Replay</button>
+    <button id="btnAuto" class="go" disabled title="Read the category field and choose the recording automatically">Auto</button>
     <button id="btnReplayData" disabled>With data</button>
     <button id="btnBatch" disabled>Batch all rows</button>
     <button id="btnAbort" disabled>Abort</button>
@@ -118,5 +191,7 @@
 
 <script src="../lib/schema.js"></script>
 <script src="popup.js"></script>
+<!-- Deferred by being a module, so it loads after popup.js has defined its globals. -->
+<script type="module" src="pdfimport.js"></script>
 </body>
 </html>

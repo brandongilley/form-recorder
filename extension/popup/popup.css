@@ -54,6 +54,32 @@ header {
   word-break: break-word;
 }
 
+/* Sticky, so the shortcuts stay reachable from anywhere in a long popup. */
+.quickbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 3px rgba(28, 36, 48, .07);
+}
+.quickbar .btnrow { margin-top: 0; flex-wrap: nowrap; }
+.quickbar button {
+  /* Equal shares of 380px: four labels that must not wrap or clip. */
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 6px 4px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quickbar button:disabled { opacity: .45; cursor: default; }
+
+/* An outcome line, where the muted grey of .meta would read as "nothing happened". */
+.meta.ok { color: #16663a; font-weight: 500; }
+.meta.bad { color: #8c2b1f; font-weight: 500; }
+
 .btnrow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
 button {
@@ -174,6 +200,42 @@ button.tiny { font-size: 11px; padding: 3px 7px; }
   border-radius: 5px;
 }
 .saverow input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+.probe {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 5px;
+  background: #f7f9fd;
+  padding: 6px 9px;
+  margin-top: 6px;
+}
+.probe[hidden] { display: none; }
+.probe__label { font-size: 12px; font-weight: 600; word-break: break-word; }
+
+.routing {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  word-break: break-word;
+}
+.routing[hidden] { display: none; }
+.routing.ok { background: #f1fbf5; border-color: #bfe4cd; color: #16663a; }
+.routing.bad { background: #fdf2f1; border-color: #f0c6c0; color: #8c2b1f; }
+.routing b { font-weight: 600; }
+
+.cat {
+  display: inline-block;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  background: #e6edfa;
+  color: #2b5099;
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-left: 6px;
+}
 
 .dates {
   list-style: none;

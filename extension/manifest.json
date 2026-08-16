@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Record interactions with a web form, save them as JSON, and replay them verbatim or with different data.",
 
-  "permissions": ["storage", "tabs", "scripting", "downloads"],
+  "permissions": ["storage", "tabs", "scripting", "downloads", "clipboardWrite"],
   "host_permissions": ["<all_urls>"],
 
   "background": {
@@ -33,8 +33,10 @@
       "js": [
         "lib/schema.js",
         "content/selector.js",
+        "content/picker.js",
         "content/recorder.js",
         "content/player.js",
+        "content/sweeper.js",
         "content/bridge.js"
       ],
       "run_at": "document_idle",

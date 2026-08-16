@@ -10,6 +10,10 @@
  * Values come from the recording unless a data row overrides them by fieldKey.
  */
 (function (global) {
+  // Replacing this mid-replay would hand `abort` a fresh object with nothing
+  // running, leaving the real replay unstoppable.
+  if (global.FRPlayer) return;
+
   const { STEP, PARAMETERIZABLE } = global.FRSchema;
   const S = global.FRSelector;
 

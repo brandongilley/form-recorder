@@ -10,6 +10,10 @@
  *    the recording says so, so replay waits for it instead of racing it.
  */
 (function (global) {
+  // A second copy over a live one would leave the first still listening, and
+  // every keystroke would be recorded twice.
+  if (global.FRRecorder) return;
+
   const { STEP } = global.FRSchema;
   const S = global.FRSelector;
 
@@ -197,13 +201,21 @@
   // Lifecycle
   // -------------------------------------------------------------------------
 
+  /**
+   * Depth, not a boolean, so nested suspenders cannot resume each other early.
+   * The sweeper drives the page with real clicks, and those events are
+   * indistinguishable from a human's once they reach these handlers - the only
+   * reliable way to keep them out of the recording is to stop listening.
+   */
+  let suspended = 0;
+
   const LISTENERS = [
     ['input', onInput],
     ['change', onChange],
     ['focusout', onFocusOut],
     ['click', onClick],
     ['keydown', onKeyDown]
-  ];
+  ].map(([type, fn]) => [type, (e) => { if (suspended === 0) fn(e); }]);
 
   function start(callback, options) {
     if (active) stop();
@@ -251,10 +263,29 @@
     return true;
   }
 
+  /**
+   * Stop recording events without ending the recording: the timeline, the step
+   * ids and the pending coalesced edit all survive. Any in-flight typing is
+   * flushed first, so a suspended sweep cannot merge into the step before it.
+   */
+  function suspend() {
+    if (suspended === 0) flushPending();
+    suspended += 1;
+    return true;
+  }
+
+  function resume() {
+    suspended = Math.max(0, suspended - 1);
+    return suspended === 0;
+  }
+
   global.FRRecorder = {
     start,
     stop,
+    suspend,
+    resume,
     isActive: () => active,
+    isSuspended: () => suspended > 0,
     currentSeq: () => seq
   };
 })(typeof self !== 'undefined' ? self : this);

@@ -7,12 +7,26 @@
  * where a page reload mid-recording gets picked back up: it asks the worker
  * whether this tab is supposed to be recording, and re-arms itself if so.
  */
-(function () {
+(function (global) {
+  // Re-injection is how a stale tab gets caught up, so this file must be safe
+  // to run twice: a second listener would answer every message twice and record
+  // every step twice.
+  if (global.__FR_BRIDGE__) return;
+  global.__FR_BRIDGE__ = true;
+
   const send = (message) => {
     try {
       // The worker may be asleep or gone; nothing here is worth throwing over.
       chrome.runtime.sendMessage(message).catch(() => {});
     } catch { /* extension context invalidated (reloaded during dev) */ }
+  };
+
+  /** This page is running a copy of the content scripts older than the command. */
+  const STALE = {
+    ok: false,
+    stale: true,
+    error: 'This page is running an older copy of the extension. Reload the extension at ' +
+           'chrome://extensions, then refresh this page.'
   };
 
   function startRecording(options) {
@@ -27,7 +41,15 @@
           url: location.href,
           title: document.title,
           recording: FRRecorder.isActive(),
-          replaying: FRPlayer.isRunning()
+          replaying: FRPlayer.isRunning(),
+          // Which content scripts this page actually has. A page still running a
+          // copy from before picker.js existed is the usual reason a command
+          // "does nothing", so say so instead of failing silently.
+          has: {
+            picker: typeof FRPicker !== 'undefined',
+            recorder: typeof FRRecorder !== 'undefined',
+            player: typeof FRPlayer !== 'undefined'
+          }
         });
         return false;
 
@@ -63,6 +85,28 @@
         sendResponse({ ok: true });
         return false;
 
+      case 'picker:start':
+        if (typeof FRPicker === 'undefined') { sendResponse(STALE); return false; }
+        FRPicker.start((result) => send({ cmd: 'picker:picked', result }));
+        sendResponse({ ok: true });
+        return false;
+
+      case 'picker:stop':
+        if (typeof FRPicker === 'undefined') { sendResponse(STALE); return false; }
+        sendResponse({ ok: FRPicker.stop() });
+        return false;
+
+      case 'sweep:no':
+        if (typeof FRSweeper === 'undefined') { sendResponse(STALE); return false; }
+        FRSweeper.markNo(msg.options || {}).then(sendResponse, (err) =>
+          sendResponse({ ok: false, error: String(err && err.message ? err.message : err) }));
+        return true; // async
+
+      case 'probe:read':
+        if (typeof FRPicker === 'undefined') { sendResponse(STALE); return false; }
+        FRPicker.readProbe(msg.target, msg.timeoutMs).then(sendResponse);
+        return true; // async
+
       case 'page:info':
         sendResponse({
           ok: true,
@@ -72,10 +116,13 @@
         return false;
 
       default:
+        // Answering is what makes a stale page distinguishable from a missing
+        // one: staying quiet just resolves the sender's promise with undefined.
+        sendResponse({ ok: false, error: `This page does not understand "${msg && msg.cmd}".` });
         return false;
     }
   });
 
   // Re-arm after a reload if this tab was mid-recording.
   send({ cmd: 'content:ready', url: location.href });
-})();
+})(typeof self !== 'undefined' ? self : this);

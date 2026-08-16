@@ -388,8 +388,31 @@
     });
   }
 
+  /**
+   * What an element "says", for category routing. Selects report their visible
+   * option text as well as the value, because a category is far more likely to
+   * be written the way a human reads it than the way the markup stores it.
+   */
+  function readValue(el) {
+    if (!el) return { value: '', text: '' };
+
+    const tag = el.tagName;
+    if (tag === 'SELECT') {
+      const opt = el.selectedOptions && el.selectedOptions[0];
+      return { value: el.value || '', text: opt ? clean(opt.text) : '' };
+    }
+    if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      if (el.type === 'checkbox' || el.type === 'radio') {
+        return { value: el.checked ? (el.value || 'on') : '', text: el.checked ? labelTextFor(el) : '' };
+      }
+      return { value: el.value || '', text: '' };
+    }
+    return { value: clean(el.textContent), text: clean(el.textContent) };
+  }
+
   global.FRSelector = {
     describe,
+    readValue,
     fieldKeyFor,
     resolve,
     tryResolve,

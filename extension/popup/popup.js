@@ -9,6 +9,7 @@ const $ = (id) => document.getElementById(id);
 const send = (cmd, extra) => chrome.runtime.sendMessage(Object.assign({ cmd }, extra || {}));
 
 let view = null;
+let flashedError = null;
 
 // ---------------------------------------------------------------------------
 // Rendering
@@ -98,9 +99,18 @@ function renderLibrary(state) {
   state.library.forEach((entry) => {
     const opt = document.createElement('option');
     opt.value = entry.id;
-    const when = new Date(entry.savedAt).toLocaleDateString();
-    opt.textContent = `${entry.name}  (${entry.stepCount} steps, ${when})`;
+    const cat = entry.category ? `[${entry.category}] ` : '';
+    opt.textContent = `${cat}${entry.name}  (${entry.stepCount} steps)`;
     picker.appendChild(opt);
+  });
+
+  // Offer the categories already in use, so they stay consistent.
+  const datalist = $('categoryList');
+  datalist.innerHTML = '';
+  FRSchema.knownCategories(state.library).forEach((c) => {
+    const opt = document.createElement('option');
+    opt.value = c;
+    datalist.appendChild(opt);
   });
 
   picker.value = state.activeRecordingId || '';
@@ -109,6 +119,47 @@ function renderLibrary(state) {
 
   $('libCount').textContent = `${state.library.length} saved`;
   $('btnDelete').disabled = !state.activeRecordingId;
+}
+
+function renderRouting(state) {
+  const probe = state.categoryProbe;
+  const hasProbe = !!probe;
+
+  $('probeState').textContent = hasProbe ? 'field chosen' : 'no field chosen';
+  $('probeInfo').hidden = !hasProbe;
+  $('btnTestRoute').disabled = !hasProbe;
+  $('btnClearProbe').disabled = !hasProbe;
+
+  const categorised = state.library.filter((e) => e.category).length;
+  $('btnAuto').disabled = !hasProbe || !categorised || state.mode !== 'idle';
+
+  if (hasProbe) {
+    $('probeLabel').textContent = probe.label || '(unnamed field)';
+    $('probeSample').textContent = probe.sampleValue
+      ? `read "${probe.sampleValue}" when picked · ${categorised} categorised recording(s)`
+      : `${categorised} categorised recording(s)`;
+    if (document.activeElement !== $('matchMode')) $('matchMode').value = probe.matchMode || 'exact';
+  }
+
+  const box = $('routingResult');
+  const routed = state.lastRouting;
+  if (!routed) { box.hidden = true; return; }
+
+  box.hidden = false;
+  box.className = `routing ${routed.ok ? 'ok' : 'bad'}`;
+  box.innerHTML = '';
+
+  if (routed.ok) {
+    box.append(
+      document.createTextNode('Field reads '),
+      Object.assign(document.createElement('b'), { textContent: `"${routed.value}"` }),
+      document.createTextNode(' → would run '),
+      Object.assign(document.createElement('b'), { textContent: routed.chosenName }),
+      document.createTextNode(` (category "${routed.chosenCategory}")`)
+    );
+  } else {
+    box.textContent = routed.error;
+  }
 }
 
 function renderDates(state) {
@@ -157,6 +208,17 @@ function renderDates(state) {
 
 function renderResult(result) {
   const box = $('result');
+
+  // An error from a button press outranks the last replay result, and must
+  // survive the once-a-second refresh - otherwise it blinks out before it can
+  // be read, and the button looks like it did nothing at all.
+  if (flashedError) {
+    box.hidden = false;
+    box.className = 'result bad';
+    box.textContent = flashedError;
+    return;
+  }
+
   if (!result) { box.hidden = true; return; }
 
   box.hidden = false;
@@ -220,17 +282,22 @@ function render(payload) {
   $('btnLoad').disabled = busy;
   $('btnSaveNamed').disabled = !hasSteps || busy;
 
-  // Don't fight the user for the name field while they are typing in it.
+  // Don't fight the user for the text fields while they are typing in them.
   if (document.activeElement !== $('saveName')) {
     $('saveName').value = rec ? rec.name : '';
   }
+  if (document.activeElement !== $('saveCategory')) {
+    $('saveCategory').value = rec ? (rec.category || '') : '';
+  }
 
   renderLibrary(state);
+  renderRouting(state);
   renderDates(state);
 
   const modeLabel =
     state.lastReplayMode === 'batch' ? 'replay (batch, all rows)' :
-    state.lastReplayMode === 'data' ? 'replay (with data)' : 'replay (verbatim)';
+    state.lastReplayMode === 'data' ? 'replay (with data)' :
+    state.lastReplayMode === 'auto' ? 'replay (auto — chosen by category)' : 'replay (verbatim)';
   $('hkReplayMode').textContent = modeLabel;
 
   $('dataCount').textContent = hasData ? `${state.data.length} row${state.data.length === 1 ? '' : 's'}` : 'none';
@@ -258,7 +325,36 @@ function render(payload) {
 
   renderResult(state.lastResult);
   applyStoredOptions(state.replayOptions);
+  syncProxies();
 }
+
+/**
+ * The shortcut row owns no logic: each button forwards to the real control and
+ * copies whether that control is currently available. Anything that disables
+ * Replay below therefore disables it up here too, without knowing this row
+ * exists.
+ */
+function proxyTargets() {
+  return Array.from(document.querySelectorAll('[data-proxy]'))
+    .map((btn) => [btn, $(btn.dataset.proxy)])
+    .filter(([, target]) => target);
+}
+
+function syncProxies() {
+  proxyTargets().forEach(([btn, target]) => { btn.disabled = target.disabled; });
+}
+
+proxyTargets().forEach(([btn, target]) => {
+  btn.addEventListener('click', () => {
+    // Synchronous, so the click keeps its user activation - the file picker
+    // behind "PDF" will not open without one.
+    target.click();
+    // The outcome of each action is written next to the real control, which is
+    // usually off-screen when the shortcut was used.
+    const section = target.closest('.block');
+    if (section) section.scrollIntoView({ block: 'nearest' });
+  });
+});
 
 async function refresh() {
   const payload = await send('get-state');
@@ -297,10 +393,40 @@ function readJsonFile(input) {
 }
 
 function flashError(message) {
+  flashedError = message || 'Something went wrong, but the page gave no reason.';
   const box = $('result');
   box.hidden = false;
   box.className = 'result bad';
-  box.textContent = message;
+  box.textContent = flashedError;
+  // The error box sits well below most of the buttons that raise it.
+  box.scrollIntoView({ block: 'nearest' });
+}
+
+/** Drop a stuck error the moment the user tries something else. */
+function clearError() {
+  flashedError = null;
+}
+
+/**
+ * Every command answer goes through here, because a message that never gets a
+ * reply resolves to `undefined` - and `res.ok` on undefined throws inside the
+ * click handler, which is silent.
+ */
+async function request(cmd, extra) {
+  let res;
+  try {
+    res = await send(cmd, extra);
+  } catch (err) {
+    res = { ok: false, error: `The extension's background worker did not answer: ${err.message}` };
+  }
+  if (!res) {
+    res = {
+      ok: false,
+      error: `No answer to "${cmd}". Reload the extension at chrome://extensions and refresh the page.`
+    };
+  }
+  if (!res.ok && res.error) flashError(res.error);
+  return res;
 }
 
 // ---------------------------------------------------------------------------
@@ -337,14 +463,14 @@ $('optSpeed').addEventListener('input', () => {
 });
 
 $('btnRecord').addEventListener('click', async () => {
-  const res = await send('start-recording');
-  if (!res.ok) flashError(res.error);
+  clearError();
+  await request('start-recording');
   refresh();
 });
 
 $('btnAppend').addEventListener('click', async () => {
-  const res = await send('start-recording', { append: true });
-  if (!res.ok) flashError(res.error);
+  clearError();
+  await request('start-recording', { append: true });
   refresh();
 });
 
@@ -377,7 +503,8 @@ $('btnSaveNamed').addEventListener('click', async () => {
   const name = $('saveName').value.trim();
   if (!name) { $('saveMeta').textContent = 'Give the recording a name first.'; $('saveName').focus(); return; }
 
-  const res = await send('save-recording', { name });
+  clearError();
+  const res = await request('save-recording', { name, category: $('saveCategory').value.trim() });
   $('saveMeta').textContent = res.ok ? savedMessage(res.saved) : res.error;
   refresh();
 });
@@ -390,16 +517,107 @@ function savedMessage(saved) {
   return `${what}.`;
 }
 
-$('saveName').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') { e.preventDefault(); $('btnSaveNamed').click(); }
+[$('saveName'), $('saveCategory')].forEach((input) => {
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); $('btnSaveNamed').click(); }
+  });
+});
+
+$('btnPickField').addEventListener('click', async () => {
+  clearError();
+  const res = await request('pick-category-field');
+  if (!res.ok) return; // request() has already put the reason on screen
+  // The picker needs the page, and the popup is covering it.
+  window.close();
+});
+
+/**
+ * Radios cannot be un-answered through the UI once set, so the outcome is
+ * always spelled out - especially anything it would overwrite.
+ */
+function renderSweep(report) {
+  const box = $('noList');
+
+  if (!report.items.length) {
+    $('noMeta').textContent = `No radio labelled "No" found (${report.scanned} radio(s) on the page).`;
+    $('noMeta').className = 'meta bad';
+    box.hidden = true;
+    return;
+  }
+
+  const verb = report.dryRun ? 'Would mark' : 'Marked';
+  const parts = [`${verb} ${report.marked}`];
+  if (report.already) parts.push(`${report.already} already set`);
+  if (report.overrode) parts.push(`${report.overrode} replaced another answer`);
+  if (report.failed) parts.push(`${report.failed} would not take`);
+  if (report.tabsVisited) parts.push(`across ${report.tabsVisited} tab(s)`);
+
+  $('noMeta').textContent = `${parts.join(' · ')}.`;
+  $('noMeta').className = report.failed ? 'meta bad' : 'meta ok';
+
+  box.textContent = report.items
+    .map((i) => {
+      const where = i.section ? `[${i.section}] ` : '';
+      const note =
+        i.already ? ' — already No' :
+        i.overrides ? ` — was "${i.overrides}"` :
+        i.revealed ? ' — revealed by an earlier answer' :
+        i.hidden ? ' — in a hidden step' : '';
+      return `${where}${i.question}${note}`;
+    })
+    .join('\n');
+  box.hidden = false;
+}
+
+async function sweepNo(dryRun) {
+  clearError();
+  $('noMeta').textContent = dryRun ? 'Checking…' : 'Marking…';
+  $('noMeta').className = 'meta';
+
+  const res = await request('mark-no', {
+    options: { dryRun, walkTabs: $('optWalkTabs').checked }
+  });
+
+  if (!res.ok) {
+    $('noMeta').textContent = 'Nothing was changed.';
+    $('noMeta').className = 'meta bad';
+    return;
+  }
+  renderSweep(res.report);
+}
+
+$('btnPreviewNo').addEventListener('click', () => sweepNo(true));
+$('btnMarkNo').addEventListener('click', () => sweepNo(false));
+
+$('btnTestRoute').addEventListener('click', async () => {
+  clearError();
+  await request('test-routing');
+  refresh();
+});
+
+$('btnClearProbe').addEventListener('click', async () => {
+  clearError();
+  await request('clear-category-probe');
+  refresh();
+});
+
+$('matchMode').addEventListener('change', async () => {
+  await send('set-match-mode', { matchMode: $('matchMode').value });
+  refresh();
+});
+
+$('btnAuto').addEventListener('click', async () => {
+  clearError();
+  await request('replay', { mode: 'auto', options: replayOptions() });
+  refresh();
 });
 
 $('libPicker').addEventListener('change', async (e) => {
   const id = e.target.value;
   if (!id) return;
 
-  const res = await send('select-recording', { id });
-  if (!res.ok) flashError(res.error);
+  clearError();
+  await request('select-recording', { id });
   $('saveMeta').textContent = 'Saving under an existing name replaces it.';
   refresh();
 });
@@ -425,9 +643,9 @@ $('lnkShortcuts').addEventListener('click', (e) => {
 $('btnLoad').addEventListener('click', () => $('fileRecording').click());
 $('fileRecording').addEventListener('change', async (e) => {
   try {
+    clearError();
     const recording = await readJsonFile(e.target);
-    const res = await send('load-recording', { recording });
-    if (!res.ok) flashError(res.error);
+    await request('load-recording', { recording });
   } catch (err) {
     flashError(err.message);
   }
@@ -438,10 +656,10 @@ $('fileRecording').addEventListener('change', async (e) => {
 $('btnLoadData').addEventListener('click', () => $('fileData').click());
 $('fileData').addEventListener('change', async (e) => {
   try {
+    clearError();
     const data = await readJsonFile(e.target);
-    const res = await send('load-data', { data });
-    if (!res.ok) { flashError(res.error); }
-    else if (view && view.state.recording) {
+    const res = await request('load-data', { data });
+    if (res.ok && view && view.state.recording) {
       // Warn about keys that match no step - nearly always a typo.
       const rows = FRSchema.normalizeData(data);
       const unknown = new Set();
@@ -477,30 +695,45 @@ $('btnKeys').addEventListener('click', () => {
 });
 
 $('btnReplay').addEventListener('click', async () => {
-  const res = await send('replay', { mode: 'verbatim', options: replayOptions() });
-  if (!res.ok) flashError(res.error);
+  clearError();
+  await request('replay', { mode: 'verbatim', options: replayOptions() });
   refresh();
 });
 
 $('btnReplayData').addEventListener('click', async () => {
-  const res = await send('replay', { mode: 'data', options: replayOptions() });
-  if (!res.ok) flashError(res.error);
+  clearError();
+  await request('replay', { mode: 'data', options: replayOptions() });
   refresh();
 });
 
 $('btnBatch').addEventListener('click', async () => {
-  const res = await send('replay', { mode: 'batch', options: replayOptions() });
-  if (!res.ok) flashError(res.error);
+  clearError();
+  await request('replay', { mode: 'batch', options: replayOptions() });
   refresh();
 });
 
 $('btnAbort').addEventListener('click', async () => { await send('abort'); refresh(); });
 
 $('btnPing').addEventListener('click', async () => {
-  const res = await send('ping');
-  $('pingOut').textContent = res.ok && res.page && res.page.ok
-    ? `Connected — ${res.page.title || res.page.url}`
-    : `Not connected: ${(res.page && res.page.error) || res.error || 'no content script'}`;
+  clearError();
+  const res = await request('ping');
+  const page = res.page;
+
+  if (!res.ok || !page || !page.ok) {
+    $('pingOut').textContent = `Not connected: ${(page && page.error) || res.error || 'no content script'}`;
+    return;
+  }
+
+  // "Connected" is not enough during development: the page can be answering
+  // from a copy that predates half the features in this popup. A reply with no
+  // `has` at all is itself from a copy older than this check.
+  const missing = page.has
+    ? Object.entries(page.has).filter(([, present]) => !present).map(([name]) => name)
+    : ['an up-to-date content script'];
+
+  $('pingOut').textContent = missing.length
+    ? `Stale page — missing ${missing.join(', ')}. Reload the extension at chrome://extensions, then refresh this page.`
+    : `Connected — ${page.title || page.url}`;
 });
 
 chrome.runtime.onMessage.addListener((msg) => {

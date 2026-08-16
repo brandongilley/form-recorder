@@ -150,10 +150,63 @@
       }));
   }
 
+  // -------------------------------------------------------------------------
+  // Categories — routing a replay by what the page says
+  // -------------------------------------------------------------------------
+
+  /** Compare loosely: nobody types a category the same way twice. */
+  const normCategory = (s) => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ');
+
+  const MATCH_MODES = {
+    exact: 'equals the category',
+    contains: 'contains the category',
+    startsWith: 'starts with the category'
+  };
+
+  /**
+   * Does a value read off the page select this category?
+   * `value` is what the probe field says, `category` is the recording's label.
+   */
+  function matchCategory(value, category, mode) {
+    const v = normCategory(value);
+    const c = normCategory(category);
+    if (!v || !c) return false;
+
+    switch (mode) {
+      case 'contains': return v.includes(c);
+      case 'startsWith': return v.startsWith(c);
+      default: return v === c;
+    }
+  }
+
+  /**
+   * Choose the recording a page value routes to.
+   * `entries` are library rows carrying a `category`. Under `contains` several
+   * categories can match at once, so the most specific (longest) wins —
+   * otherwise "auto" would beat "auto renewal" on ordering alone.
+   */
+  function routeToRecording(value, entries, mode) {
+    const candidates = (entries || [])
+      .filter((e) => e.category && matchCategory(value, e.category, mode))
+      .sort((a, b) => normCategory(b.category).length - normCategory(a.category).length);
+
+    if (!candidates.length) return { ok: false, matches: [] };
+
+    const best = normCategory(candidates[0].category);
+    const tied = candidates.filter((e) => normCategory(e.category) === best);
+
+    return { ok: true, entry: tied[0], matches: candidates, ambiguous: tied.length > 1, tied };
+  }
+
+  /** Distinct categories in the library, for the popup's summary and errors. */
+  const knownCategories = (entries) =>
+    [...new Set((entries || []).map((e) => e.category).filter(Boolean))].sort();
+
   function emptyRecording(startUrl) {
     return {
       version: SCHEMA_VERSION,
       name: `recording ${new Date().toISOString().slice(0, 19).replace('T', ' ')}`,
+      category: '',
       recordedAt: new Date().toISOString(),
       startUrl: startUrl || '',
       steps: []
@@ -246,6 +299,11 @@
     renderDate,
     describeDynamic,
     dateSteps,
-    todayLocal
+    todayLocal,
+    MATCH_MODES,
+    normCategory,
+    matchCategory,
+    routeToRecording,
+    knownCategories
   };
 })(typeof self !== 'undefined' ? self : this);

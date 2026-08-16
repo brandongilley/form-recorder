@@ -31,7 +31,12 @@ const DEFAULT_STATE = {
 
   appending: false,          // this recording session is adding to an existing recording
   appendedFrom: 0,           // step count when the append started, for the popup's marker
-  appendAfterReplay: false   // drop straight into append mode when a replay finishes
+  appendAfterReplay: false,  // drop straight into append mode when a replay finishes
+
+  // Auto mode: read one field on the page, and run whichever recording carries
+  // the matching category.
+  categoryProbe: null,       // { target, label, matchMode, pickedAt }
+  lastRouting: null          // { value, chosenName, chosenId, error } from the last auto run
 };
 
 let state = Object.assign({}, DEFAULT_STATE);
@@ -153,6 +158,7 @@ function indexEntry(id, name, recording) {
   return {
     id,
     name,
+    category: recording.category || '',
     savedAt: new Date().toISOString(),
     stepCount: recording.steps.length,
     startUrl: recording.startUrl || ''
@@ -184,9 +190,11 @@ const lastOffset = (recording) => {
 };
 
 /** Saving under a name that already exists replaces that entry rather than duplicating it. */
-async function saveToLibrary(name, recording, forceNew) {
+async function saveToLibrary(name, recording, forceNew, category) {
   const clean = (name || '').trim() || `recording ${new Date().toLocaleString()}`;
-  const stored = Object.assign({}, recording, { name: clean });
+  // `undefined` means "leave the category alone"; an empty string clears it.
+  const cat = category === undefined ? (recording.category || '') : String(category).trim();
+  const stored = Object.assign({}, recording, { name: clean, category: cat });
 
   const existing = forceNew ? null : state.library.find((e) => e.name === clean);
   const id = existing ? existing.id : newId();
@@ -220,26 +228,115 @@ async function activeTab() {
  * Needed because a tab loaded before the extension was installed (or reloaded)
  * has no listener yet.
  */
+const CONTENT_FILES = [
+  'lib/schema.js',
+  'content/selector.js',
+  'content/picker.js',
+  'content/recorder.js',
+  'content/player.js',
+  'content/sweeper.js',
+  'content/bridge.js'
+];
+
+async function injectContentScripts(tabId) {
+  // Each file no-ops if its half is already there, so this is safe to repeat.
+  await chrome.scripting.executeScript({ target: { tabId }, files: CONTENT_FILES });
+}
+
 async function sendToTab(tabId, message) {
+  let first;
   try {
-    return await chrome.tabs.sendMessage(tabId, message);
-  } catch {
-    try {
-      await chrome.scripting.executeScript({
-        target: { tabId },
-        files: [
-          'lib/schema.js',
-          'content/selector.js',
-          'content/recorder.js',
-          'content/player.js',
-          'content/bridge.js'
-        ]
-      });
-      return await chrome.tabs.sendMessage(tabId, message);
-    } catch (err) {
-      return { ok: false, error: String(err && err.message ? err.message : err) };
+    first = await chrome.tabs.sendMessage(tabId, message);
+    // A listener that answers nothing is a page still running content scripts
+    // from before this command existed - the usual state during development,
+    // and indistinguishable from success unless it is caught here.
+    if (first !== undefined) return first;
+  } catch { /* no listener at all: fall through and inject */ }
+
+  try {
+    await injectContentScripts(tabId);
+    const res = await chrome.tabs.sendMessage(tabId, message);
+    if (res === undefined) {
+      return {
+        ok: false,
+        stale: true,
+        error: `This page did not answer "${message.cmd}". Refresh the page and try again.`
+      };
     }
+    return res;
+  } catch (err) {
+    const detail = String(err && err.message ? err.message : err);
+    // chrome:// pages, the Web Store, and PDF viewers cannot be scripted at all.
+    return {
+      ok: false,
+      error: /cannot be scripted|Cannot access|Extension manifest/i.test(detail)
+        ? `The extension is not allowed to run on this page (${detail}).`
+        : detail
+    };
   }
+}
+
+// ---------------------------------------------------------------------------
+// Category routing
+// ---------------------------------------------------------------------------
+
+/**
+ * Read the nominated field on the active tab and work out which saved recording
+ * its value routes to. Returns a result object rather than throwing, because
+ * every failure here is one the user needs spelled out: no probe configured,
+ * field missing, field empty, no category matches, or two categories tie.
+ */
+async function resolveByCategory() {
+  const probe = state.categoryProbe;
+  if (!probe) {
+    return { ok: false, error: 'No category field chosen yet — use "Pick field" first.' };
+  }
+
+  const tab = await activeTab();
+  if (!tab) return { ok: false, error: 'No active tab.' };
+
+  const read = await sendToTab(tab.id, { cmd: 'probe:read', target: probe.target });
+  if (!read || !read.ok) {
+    return { ok: false, error: (read && read.error) || 'Could not read the category field.' };
+  }
+
+  const value = (read.value || '').trim();
+  if (!value) {
+    return { ok: false, value: '', error: `The category field ("${probe.label}") is empty.` };
+  }
+
+  const withCategories = state.library.filter((e) => e.category);
+  if (!withCategories.length) {
+    return { ok: false, value, error: 'No saved recording has a category yet.' };
+  }
+
+  const routed = FRSchema.routeToRecording(value, withCategories, probe.matchMode || 'exact');
+  if (!routed.ok) {
+    const known = FRSchema.knownCategories(withCategories);
+    return {
+      ok: false,
+      value,
+      error: `Nothing matches "${value}". Known categories: ${known.join(', ')}.`
+    };
+  }
+
+  if (routed.ambiguous) {
+    const names = routed.tied.map((e) => e.name).join(', ');
+    return {
+      ok: false,
+      value,
+      error: `"${value}" matches more than one recording with the same category: ${names}.`
+    };
+  }
+
+  return {
+    ok: true,
+    value,
+    matchedBy: read.matchedBy,
+    chosenId: routed.entry.id,
+    chosenName: routed.entry.name,
+    chosenCategory: routed.entry.category
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -254,14 +351,35 @@ async function sendToTab(tabId, message) {
 async function startReplay(mode, options) {
   const tab = await activeTab();
   if (!tab) return { ok: false, error: 'No active tab.' };
-  if (!state.recording || !state.recording.steps.length) {
-    return { ok: false, error: 'No recording selected.' };
-  }
   if (state.mode !== 'idle') {
     return { ok: false, error: `Busy: already ${state.mode}.` };
   }
 
   const wanted = mode || state.lastReplayMode || 'verbatim';
+
+  // Auto mode picks the recording from the page before anything else happens.
+  if (wanted === 'auto') {
+    const routed = await resolveByCategory();
+    state.lastRouting = routed;
+
+    if (!routed.ok) {
+      await save();
+      return { ok: false, error: routed.error, routed };
+    }
+
+    const chosen = await readRecording(routed.chosenId);
+    if (!chosen) {
+      await save();
+      return { ok: false, error: `"${routed.chosenName}" is no longer stored.` };
+    }
+
+    state.recording = chosen;
+    state.activeRecordingId = routed.chosenId;
+  }
+
+  if (!state.recording || !state.recording.steps.length) {
+    return { ok: false, error: 'No recording selected.' };
+  }
   const hasData = !!(state.data && state.data.length);
 
   const rows =
@@ -415,8 +533,59 @@ const COMMANDS = {
     if (!state.recording || !state.recording.steps.length) {
       return { ok: false, error: 'Nothing to save.' };
     }
-    const saved = await saveToLibrary(msg.name, state.recording, !!msg.forceNew);
+    const saved = await saveToLibrary(msg.name, state.recording, !!msg.forceNew, msg.category);
     return { ok: true, state, saved };
+  },
+
+  // --- category routing ------------------------------------------------------
+
+  /** Put the page into pick-an-element mode; the result arrives as picker:picked. */
+  async 'pick-category-field'() {
+    const tab = await activeTab();
+    if (!tab) return { ok: false, error: 'No active tab.' };
+
+    const res = await sendToTab(tab.id, { cmd: 'picker:start' });
+    if (!res || !res.ok) {
+      return { ok: false, error: (res && res.error) || 'Could not start the picker on this page.' };
+    }
+    return { ok: true };
+  },
+
+  /**
+   * Answer every "No" radio on the page in one go. Deliberately not a recorded
+   * step: it is a shortcut for setting a form up, not part of the flow being
+   * captured, and it stays out of the recording even when one is running.
+   */
+  async 'mark-no'(msg) {
+    const tab = await activeTab();
+    if (!tab) return { ok: false, error: 'No active tab.' };
+
+    const res = await sendToTab(tab.id, { cmd: 'sweep:no', options: (msg && msg.options) || {} });
+    if (!res || !res.ok) {
+      return { ok: false, error: (res && res.error) || 'Could not sweep this page.' };
+    }
+    return { ok: true, report: res };
+  },
+
+  async 'clear-category-probe'() {
+    state.categoryProbe = null;
+    state.lastRouting = null;
+    await save();
+    return { ok: true, state };
+  },
+
+  async 'set-match-mode'(msg) {
+    if (state.categoryProbe) state.categoryProbe.matchMode = msg.matchMode || 'exact';
+    await save();
+    return { ok: true, state };
+  },
+
+  /** Read the probe field and report which recording it would choose, without running it. */
+  async 'test-routing'() {
+    const routed = await resolveByCategory();
+    state.lastRouting = routed;
+    await save();
+    return { ok: true, state, routed };
   },
 
   async 'select-recording'(msg) {
@@ -622,6 +791,22 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
     if (msg.cmd === 'player:finished') { await onPlayerFinished(msg.result); return; }
 
+    if (msg.cmd === 'picker:picked') {
+      if (msg.result) {
+        state.categoryProbe = {
+          target: msg.result.target,
+          label: msg.result.label,
+          matchMode: (state.categoryProbe && state.categoryProbe.matchMode) || 'exact',
+          pickedAt: new Date().toISOString(),
+          sampleValue: msg.result.read ? (msg.result.read.text || msg.result.read.value) : ''
+        };
+        state.lastRouting = null;
+        await save();
+      }
+      chrome.runtime.sendMessage({ cmd: 'ui:refresh' }).catch(() => {});
+      return;
+    }
+
     if (msg.cmd === 'content:ready') {
       // A page load during recording: re-arm and note the navigation.
       if (state.mode === 'recording' && sender.tab && sender.tab.id === state.tabId) {
@@ -667,7 +852,14 @@ chrome.commands.onCommand.addListener((command) => {
       }
 
       const res = await startReplay(null, null);
-      if (!res.ok) flashBadge('!', '#c0392b', `Cannot replay: ${res.error}`);
+      if (!res.ok) {
+        flashBadge('!', '#c0392b', `Cannot replay: ${res.error}`);
+      } else if (state.lastReplayMode === 'auto' && state.lastRouting && state.lastRouting.ok) {
+        // Auto mode chose for you, so say what it chose before it starts.
+        chrome.action.setTitle({
+          title: `Auto: "${state.lastRouting.value}" → ${state.lastRouting.chosenName}`
+        }).catch(() => {});
+      }
       return;
     }
 
